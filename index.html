@@ -75,7 +75,7 @@ nav a:hover{color:var(--blue-light);border-color:var(--blue);box-shadow:var(--gl
   border:1px solid rgba(59,130,246,.45);border-radius:var(--radius);
   padding:24px 20px 20px;box-shadow:var(--glow);
 }
-.days-card .big{font-family:'Dancing Script',cursive;font-size:3.4rem;color:var(--blue-light);line-height:1;text-shadow:0 0 20px rgba(59,130,246,.6)}
+.days-card .big{font-family:'Dancing Script',cursive;font-size:3.4rem;color:var(--pink);line-height:1;text-shadow:0 0 20px rgba(255,182,217,.65),0 0 50px rgba(255,182,217,.3)}
 .days-card .counting-line{font-family:'Dancing Script',cursive;font-size:1.55rem;color:var(--pink);line-height:1.25;text-shadow:0 0 16px rgba(255,182,217,.55);margin-top:8px}
 .hero .scroll-hint{margin-top:36px;color:var(--muted);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;animation:bob 2.2s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
@@ -633,7 +633,7 @@ try{if(sessionStorage.getItem('sunshine_unlocked')==='1'){document.getElementByI
   <p class="subtitle">You are <span class="pink">not nothing.</span></p>
   <div class="days-card">
     <div class="big">Day <span id="day-number">1</span></div>
-    <div class="counting-line">and counting, Sunshine</div>
+    <div class="counting-line">of Sunshine, and counting</div>
   </div>
   <p class="scroll-hint">scroll, sunshine ↓</p>
   <p class="change-mood-zone"><button type="button" class="btn-blue" id="change-mood-btn">Change today's mood</button></p>
@@ -911,10 +911,15 @@ function startOfDay(date){
 })();
 
 (function daysCounter(){
-  var start = new Date(2026, 0, 1);
-  var diffDays = Math.floor((startOfDay(new Date()) - start) / 86400000);
+  const LAUNCH_DATE = "2026-12-16"; // change this one line only
+  var parts = LAUNCH_DATE.split('-');
+  var launch = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+  var today = startOfDay(new Date());
+  var launchMidnight = startOfDay(launch);
+  var dayNumber = Math.floor((today - launchMidnight) / 86400000) + 1;
+  if (!isFinite(dayNumber)) dayNumber = 1;
   var dayNumberEl = document.getElementById('day-number');
-  if (dayNumberEl) dayNumberEl.textContent = String(Math.max(diffDays + 1, 1));
+  if (dayNumberEl) dayNumberEl.textContent = String(Math.max(dayNumber, 1));
 })();
 
 (function screenManager(){
