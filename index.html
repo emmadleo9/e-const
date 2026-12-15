@@ -271,7 +271,7 @@ body.locked{position:fixed;inset:0;width:100%}
 .gate-message{color:var(--blue-light);font-size:.9rem;min-height:1.65em;margin-top:16px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
-body{padding-bottom:92px}
+body{padding-bottom:112px}
 .mood-menu{display:grid;gap:14px;max-width:560px;margin:34px auto 0}
 .mood-menu .btn-blue{width:100%;line-height:1.45;padding-left:22px;padding-right:22px}
 .okay-message{font-family:'Dancing Script',cursive;font-size:1.7rem;color:var(--blue-light);line-height:1.35;text-shadow:0 0 16px rgba(59,130,246,.5)}
@@ -342,13 +342,15 @@ body{padding-bottom:92px}
 .track-row.is-current .t-state{opacity:1}
 .mini-player{
   position:fixed;left:0;right:0;bottom:0;z-index:9980;
-  background:rgba(11,18,32,.97);border-top:1px solid var(--blue);
+  background:rgba(5,7,13,.97);border-top:1px solid var(--blue);
   box-shadow:0 -8px 34px rgba(59,130,246,.35);
-  display:flex;align-items:center;gap:10px;
-  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;gap:2px;
+  padding:6px 14px calc(8px + env(safe-area-inset-bottom));
 }
+.mp-progress{width:100%;height:24px;accent-color:var(--blue);cursor:pointer}
+.mp-controls{display:flex;align-items:center;gap:8px;width:100%}
 .mp-title{min-width:0;flex:1}
-.mp-name{display:block;font-size:.86rem;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-name{display:block;font-family:'Dancing Script',cursive;font-weight:700;font-size:1.4rem;line-height:1.15;color:var(--pink);text-shadow:0 0 14px rgba(255,182,217,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mp-artist{display:block;font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mp-btn{
   flex:none;width:44px;height:44px;border-radius:50%;cursor:pointer;
@@ -358,9 +360,13 @@ body{padding-bottom:92px}
 }
 .mp-btn:hover{background:rgba(59,130,246,.3)}
 .mp-btn:active{transform:scale(.94)}
+.mp-btn.active{background:var(--blue-light);color:#05070d;border-color:var(--blue-light)}
 .mp-btn.pulse{background:var(--blue-light);color:#05070d;animation:pulse-blue 1.1s ease-in-out infinite}
+.mp-volume{flex:none;width:56px;accent-color:var(--blue);cursor:pointer}
 @keyframes pulse-blue{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(125,211,252,.55)}50%{transform:scale(1.13);box-shadow:0 0 0 13px rgba(125,211,252,0)}}
-#yt-player-holder{position:fixed;left:-9999px;top:-9999px;width:2px;height:2px;overflow:hidden;opacity:0;pointer-events:none}
+.track-row.is-missing{opacity:.4}
+.track-row.is-missing .t-state{opacity:1;color:var(--muted)}
+.track-row:disabled{cursor:default}
 .screen{
   min-height:100dvh;display:flex;flex-direction:column;align-items:center;
   padding:84px 20px 132px;
@@ -776,15 +782,22 @@ try{if(sessionStorage.getItem('sunshine_unlocked')==='1'){document.getElementByI
 </footer>
 </div>
 
-<div id="yt-player-holder" aria-hidden="true"><div id="yt-player"></div></div>
+<audio id="sunshine-audio" preload="auto"></audio>
+<audio id="sunshine-audio-next" preload="none" aria-hidden="true"></audio>
 <div class="mini-player" id="mini-player" aria-label="Music player">
-  <button type="button" class="mp-btn" id="mp-play" aria-label="Play or pause">▶</button>
-  <div class="mp-title">
-    <span class="mp-name" id="mp-name">Mixtape #2</span>
-    <span class="mp-artist" id="mp-artist">Stray Kids</span>
+  <input type="range" class="mp-progress" id="mp-progress" min="0" max="1000" value="0" aria-label="Seek">
+  <div class="mp-controls">
+    <button type="button" class="mp-btn" id="mp-prev" aria-label="Previous track">⏮</button>
+    <button type="button" class="mp-btn" id="mp-play" aria-label="Play or pause">▶</button>
+    <div class="mp-title">
+      <span class="mp-name" id="mp-name">Mixtape #2</span>
+      <span class="mp-artist" id="mp-artist">Stray Kids</span>
+    </div>
+    <button type="button" class="mp-btn" id="mp-next" aria-label="Next track">⏭</button>
+    <button type="button" class="mp-btn" id="mp-shuffle" aria-label="Shuffle" aria-pressed="false">🔀</button>
+    <button type="button" class="mp-btn" id="mp-mute" aria-label="Mute or unmute" aria-pressed="false">🔊</button>
+    <input type="range" class="mp-volume" id="mp-volume" min="0" max="100" value="100" aria-label="Volume">
   </div>
-  <button type="button" class="mp-btn" id="mp-next" aria-label="Next track">⏭</button>
-  <button type="button" class="mp-btn" id="mp-mute" aria-label="Mute or unmute" aria-pressed="false">🔊</button>
 </div>
 
 <script>
@@ -1508,187 +1521,339 @@ var quotes = [
 
 (function musicPlayer(){
   var TRACKS = [
-    { id: 'tI4NcxG917Y', name: 'Mixtape #2', artist: 'Stray Kids' },
-    { id: 'AdfIfFGCqgo', name: 'Hellevator', artist: 'Stray Kids' },
-    { id: 'Dab4EENTW5I', name: 'MIROH', artist: 'Stray Kids' },
-    { id: '0P0aQreFs8w', name: 'Chk Chk Boom', artist: 'Stray Kids' },
-    { id: 'FDzYuXpyUTI', name: 'Fever', artist: 'BUCKSHOT fakemink' },
-    { id: '8f3HbKyaEtk', name: 'Nothing Is Lost', artist: 'The Weeknd' }
+    { src: 'assets/music/01-mixtape2.m4a', name: 'Mixtape #2', artist: 'Stray Kids' },
+    { src: 'assets/music/02-hellevator.m4a', name: 'Hellevator', artist: 'Stray Kids' },
+    { src: 'assets/music/03-miroh.m4a', name: 'MIROH', artist: 'Stray Kids' },
+    { src: 'assets/music/04-chk-chk-boom.m4a', name: 'Chk Chk Boom', artist: 'Stray Kids' },
+    { src: 'assets/music/05-fever.m4a', name: 'Fever', artist: 'BUCKSHOT fakemink' },
+    { src: 'assets/music/06-nothing-is-lost.m4a', name: 'Nothing Is Lost', artist: 'The Weeknd' }
   ];
+  var SETTINGS_KEY = 'sunshine_player_v1';
+  var audio = document.getElementById('sunshine-audio');
+  var nextAudio = document.getElementById('sunshine-audio-next');
   var playBtn = document.getElementById('mp-play');
+  var prevBtn = document.getElementById('mp-prev');
   var nextBtn = document.getElementById('mp-next');
   var muteBtn = document.getElementById('mp-mute');
+  var shuffleBtn = document.getElementById('mp-shuffle');
+  var progressEl = document.getElementById('mp-progress');
+  var volumeEl = document.getElementById('mp-volume');
   var nameEl = document.getElementById('mp-name');
   var artistEl = document.getElementById('mp-artist');
   var rows = Array.prototype.slice.call(document.querySelectorAll('.track-row'));
-  if (!playBtn || !nameEl) return;
-  var player = null;
-  var ready = false;
-  var pendingAutoplay = false;
-  var intentionalPause = false;
-  var isMuted = false;
-  var index = 0;
-  var watchTimer = null;
+  if (!audio || !playBtn || !nameEl) return;
 
+  var index = 0;
+  var missing = {};
+  var wantPlaying = false;
+  var advanceOnError = false;
+  var shuffle = false;
+  var queuedNextIndex = null;
+  var seeking = false;
+
+  function clamp01(v){ return Math.min(1, Math.max(0, v)); }
+  function loadSettings(){
+    try {
+      var raw = localStorage.getItem(SETTINGS_KEY);
+      if (!raw) return { volume: 1, muted: false, shuffle: false };
+      var p = JSON.parse(raw);
+      return {
+        volume: typeof p.volume === 'number' ? clamp01(p.volume) : 1,
+        muted: !!p.muted,
+        shuffle: !!p.shuffle
+      };
+    } catch (err) {
+      return { volume: 1, muted: false, shuffle: false };
+    }
+  }
+  var settings = loadSettings();
+  shuffle = settings.shuffle;
+  audio.volume = settings.volume;
+  audio.muted = settings.muted;
+  function saveSettings(){
+    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({ volume: audio.volume, muted: audio.muted, shuffle: shuffle })); } catch (err) {}
+  }
+
+  function normalizeIndex(i){
+    var n = Number(i) || 0;
+    return ((n % TRACKS.length) + TRACKS.length) % TRACKS.length;
+  }
+  function isAvailable(i){ return !missing[i]; }
+  function availableIndexes(except){
+    var out = [];
+    TRACKS.forEach(function(t, i){ if (!missing[i] && i !== except) out.push(i); });
+    return out;
+  }
+  function renderRows(){
+    rows.forEach(function(row){
+      var i = Number(row.getAttribute('data-index')) || 0;
+      var isMissing = !!missing[i];
+      row.classList.toggle('is-current', i === index);
+      row.classList.toggle('is-missing', isMissing);
+      row.disabled = isMissing;
+      var st = row.querySelector('.t-state');
+      if (st) st.textContent = isMissing ? 'file coming' : 'playing';
+    });
+  }
+  function syncShuffle(){
+    if (!shuffleBtn) return;
+    shuffleBtn.classList.toggle('active', shuffle);
+    shuffleBtn.setAttribute('aria-pressed', String(shuffle));
+  }
   function renderTrack(){
     nameEl.textContent = TRACKS[index].name;
     if (artistEl) artistEl.textContent = TRACKS[index].artist;
-    rows.forEach(function(row){
-      row.classList.toggle('is-current', Number(row.getAttribute('data-index')) === index);
-    });
+    renderRows();
+    syncShuffle();
   }
-  function setPlayIcon(playing){
+  function markMissing(i){
+    if (missing[i]) return;
+    missing[i] = true;
+    if (i === queuedNextIndex) resetNextPreload();
+    renderRows();
+  }
+  function findNextIndex(){
+    var candidates = availableIndexes(index);
+    if (!candidates.length) return isAvailable(index) ? index : -1;
+    if (shuffle) {
+      if (queuedNextIndex !== null && queuedNextIndex !== index && isAvailable(queuedNextIndex)) return queuedNextIndex;
+      return candidates[Math.floor(Math.random() * candidates.length)];
+    }
+    for (var k = 1; k <= TRACKS.length; k++) {
+      var c = (index + k) % TRACKS.length;
+      if (isAvailable(c)) return c;
+    }
+    return -1;
+  }
+  function findPrevIndex(){
+    for (var k = 1; k <= TRACKS.length; k++) {
+      var c = ((index - k) % TRACKS.length + TRACKS.length) % TRACKS.length;
+      if (isAvailable(c)) return c;
+    }
+    return -1;
+  }
+  function resetNextPreload(){
+    queuedNextIndex = null;
+    if (nextAudio) {
+      nextAudio.removeAttribute('src');
+      try { nextAudio.load(); } catch (err) {}
+    }
+  }
+  function preloadNextIfNeeded(){
+    if (!nextAudio) return;
+    var dur = audio.duration;
+    if (!isFinite(dur) || dur <= 0) return;
+    if (dur - audio.currentTime > 30) return;
+    if (queuedNextIndex !== null) return;
+    var n = findNextIndex();
+    if (n < 0 || n === index) return;
+    queuedNextIndex = n;
+    nextAudio.src = TRACKS[n].src;
+    try { nextAudio.load(); } catch (err) {}
+  }
+
+  function syncPlayIcon(){
+    var playing = !audio.paused && !audio.ended;
     playBtn.textContent = playing ? '❚❚' : '▶';
+    playBtn.classList.toggle('pulse', wantPlaying && audio.paused);
   }
-  function setPulse(on){
-    playBtn.classList.toggle('pulse', on);
+  function tryPlay(){
+    wantPlaying = true;
+    syncPlayIcon();
+    try {
+      var p = audio.play();
+      if (p && p.catch) p.catch(function(){ syncPlayIcon(); });
+    } catch (err) { syncPlayIcon(); }
+  }
+  function tryPause(){
+    wantPlaying = false;
+    try { audio.pause(); } catch (err) {}
+    syncPlayIcon();
+  }
+  function advanceToNextAvailable(){
+    var n = findNextIndex();
+    if (n < 0) {
+      wantPlaying = false;
+      syncPlayIcon();
+      return;
+    }
+    if (n === index) {
+      audio.currentTime = 0;
+      tryPlay();
+      return;
+    }
+    loadTrack(n, { play: true, advanceOnError: true });
+  }
+  function loadTrack(i, opts){
+    opts = opts || {};
+    index = normalizeIndex(i);
+    advanceOnError = !!opts.advanceOnError;
+    renderTrack();
+    if (missing[index]) {
+      if (opts.advanceOnError) advanceToNextAvailable();
+      else {
+        wantPlaying = false;
+        syncPlayIcon();
+      }
+      return;
+    }
+    resetNextPreload();
+    audio.src = TRACKS[index].src;
+    try { audio.load(); } catch (err) {}
+    updateProgress();
+    if (opts.play) tryPlay();
+    else {
+      wantPlaying = false;
+      syncPlayIcon();
+    }
+  }
+  function autoplayFirst(){
+    loadTrack(0, { play: true, advanceOnError: true });
+  }
+  function goNext(){
+    var n = findNextIndex();
+    if (n < 0) return;
+    if (n === index) {
+      audio.currentTime = 0;
+      tryPlay();
+      return;
+    }
+    loadTrack(n, { play: true, advanceOnError: true });
+  }
+  function goPrev(){
+    if (audio.currentTime > 3) {
+      audio.currentTime = 0;
+      if (wantPlaying) tryPlay();
+      return;
+    }
+    var p = findPrevIndex();
+    if (p >= 0 && p !== index) loadTrack(p, { play: true, advanceOnError: true });
+  }
+
+  function updateProgress(){
+    if (seeking || !progressEl) return;
+    var d = audio.duration;
+    if (!isFinite(d) || d <= 0) { progressEl.value = '0'; return; }
+    progressEl.value = String(Math.round((audio.currentTime / d) * 1000));
   }
   function syncMute(){
     if (!muteBtn) return;
-    muteBtn.textContent = isMuted ? '🔇' : '🔊';
-    muteBtn.setAttribute('aria-pressed', String(isMuted));
+    muteBtn.textContent = audio.muted ? '🔇' : '🔊';
+    muteBtn.setAttribute('aria-pressed', String(audio.muted));
   }
-  function checkPlayingSoon(){
-    if (watchTimer) clearTimeout(watchTimer);
-    watchTimer = setTimeout(function(){
-      if (!ready || !player) return;
-      var state = -1;
-      try { state = player.getPlayerState(); } catch (err) { return; }
-      if (state === 1 || state === 3) {
-        setPulse(false);
-        setPlayIcon(true);
-      } else if (!intentionalPause) {
-        setPulse(true);
-        setPlayIcon(false);
-      }
-    }, 1400);
+  function syncVolume(){
+    if (volumeEl) volumeEl.value = String(Math.round((audio.muted ? 0 : audio.volume) * 100));
+    syncMute();
   }
-  function playCurrent(){
-    if (!ready || !player) {
-      pendingAutoplay = true;
-      setPulse(true);
-      return;
+
+  audio.addEventListener('play', syncPlayIcon);
+  audio.addEventListener('playing', syncPlayIcon);
+  audio.addEventListener('pause', syncPlayIcon);
+  audio.addEventListener('ended', function(){
+    wantPlaying = true;
+    advanceToNextAvailable();
+  });
+  audio.addEventListener('error', function(){
+    markMissing(index);
+    if (advanceOnError && wantPlaying) {
+      advanceOnError = false;
+      advanceToNextAvailable();
+    } else {
+      wantPlaying = false;
+      syncPlayIcon();
     }
-    intentionalPause = false;
-    pendingAutoplay = false;
-    try { player.playVideo(); } catch (err) {}
-    checkPlayingSoon();
-  }
-  function loadAndPlay(i){
-    index = ((i % TRACKS.length) + TRACKS.length) % TRACKS.length;
-    renderTrack();
-    intentionalPause = false;
-    if (ready && player) {
-      try { player.loadVideoById({ videoId: TRACKS[index].id }); } catch (err) {}
+  });
+  if (nextAudio) nextAudio.addEventListener('error', function(){
+    if (queuedNextIndex !== null) {
+      var q = queuedNextIndex;
+      queuedNextIndex = null;
+      markMissing(q);
     }
-    playCurrent();
-  }
-  function autoplayFirst(){
-    if (ready && player) loadAndPlay(0);
-    else {
-      pendingAutoplay = true;
-      setPulse(true);
-    }
-  }
+  });
+  audio.addEventListener('timeupdate', function(){
+    updateProgress();
+    preloadNextIfNeeded();
+  });
+  audio.addEventListener('loadedmetadata', function(){
+    updateProgress();
+    preloadNextIfNeeded();
+  });
+  audio.addEventListener('seeked', updateProgress);
 
   rows.forEach(function(row){
     row.addEventListener('click', function(){
-      loadAndPlay(Number(row.getAttribute('data-index')) || 0);
+      loadTrack(Number(row.getAttribute('data-index')) || 0, { play: true, advanceOnError: false });
     });
   });
   playBtn.addEventListener('click', function(){
-    if (!ready || !player) {
-      pendingAutoplay = true;
-      setPulse(true);
+    if (missing[index]) {
+      loadTrack(index, { play: true, advanceOnError: true });
       return;
     }
-    var state = -1;
-    try { state = player.getPlayerState(); } catch (err) {}
-    if (state === 1 || state === 3) {
-      intentionalPause = true;
-      try { player.pauseVideo(); } catch (err) {}
-      setPlayIcon(false);
-      setPulse(false);
-    } else {
-      intentionalPause = false;
-      try { player.playVideo(); } catch (err) {}
-      checkPlayingSoon();
-    }
+    if (audio.paused) tryPlay();
+    else tryPause();
   });
-  if (nextBtn) nextBtn.addEventListener('click', function(){ loadAndPlay(index + 1); });
+  if (nextBtn) nextBtn.addEventListener('click', goNext);
+  if (prevBtn) prevBtn.addEventListener('click', goPrev);
   if (muteBtn) muteBtn.addEventListener('click', function(){
-    isMuted = !isMuted;
-    if (ready && player) {
-      try {
-        if (isMuted) player.mute();
-        else player.unMute();
-      } catch (err) {}
-    }
+    audio.muted = !audio.muted;
+    saveSettings();
+    syncVolume();
+  });
+  if (shuffleBtn) shuffleBtn.addEventListener('click', function(){
+    shuffle = !shuffle;
+    saveSettings();
+    syncShuffle();
+    resetNextPreload();
+    preloadNextIfNeeded();
+  });
+  if (volumeEl) volumeEl.addEventListener('input', function(){
+    var v = Number(volumeEl.value) || 0;
+    audio.volume = clamp01(v / 100);
+    if (v > 0) audio.muted = false;
+    saveSettings();
     syncMute();
   });
+  if (progressEl) {
+    progressEl.addEventListener('input', function(){
+      seeking = true;
+      var d = audio.duration;
+      if (isFinite(d) && d > 0) audio.currentTime = (Number(progressEl.value) / 1000) * d;
+    });
+    progressEl.addEventListener('change', function(){
+      seeking = false;
+      updateProgress();
+      preloadNextIfNeeded();
+    });
+  }
 
   window.SunshinePlayer = {
     autoplayFirst: autoplayFirst,
-    playIndex: loadAndPlay,
-    isReady: function(){ return ready; },
-    getState: function(){
-      if (!ready || !player) return -1;
-      try { return player.getPlayerState(); } catch (err) { return -1; }
-    },
+    playIndex: function(i){ loadTrack(i, { play: true, advanceOnError: false }); },
+    play: tryPlay,
+    pause: tryPause,
+    next: goNext,
+    prev: goPrev,
+    isReady: function(){ return true; },
+    getState: function(){ return audio.ended ? 0 : (audio.paused ? 2 : 1); },
     getIndex: function(){ return index; },
-    getVideoId: function(){
-      if (!ready || !player) return null;
-      try { return player.getVideoData().video_id; } catch (err) { return null; }
-    },
-    getCurrentTime: function(){
-      if (!ready || !player) return 0;
-      try { return player.getCurrentTime(); } catch (err) { return 0; }
-    }
+    getVideoId: function(){ return TRACKS[index].src; },
+    getSrc: function(){ return TRACKS[index].src; },
+    getCurrentTime: function(){ return audio.currentTime || 0; },
+    getDuration: function(){ return audio.duration || 0; },
+    isShuffle: function(){ return shuffle; },
+    isMissing: function(i){ return !!missing[i]; },
+    getQueuedNext: function(){ return queuedNextIndex; },
+    audio: audio,
+    nextAudio: nextAudio
   };
 
-  window.onYouTubeIframeAPIReady = function(){
-    player = new YT.Player('yt-player', {
-      width: '2',
-      height: '2',
-      playerVars: { autoplay: 0, controls: 0, modestbranding: 1, rel: 0, playsinline: 1 },
-      events: {
-        onReady: function(){
-          ready = true;
-          renderTrack();
-          try { isMuted = player.isMuted(); } catch (err) {}
-          syncMute();
-          if (pendingAutoplay) {
-            pendingAutoplay = false;
-            intentionalPause = false;
-            try { player.playVideo(); } catch (err) {}
-            checkPlayingSoon();
-          }
-        },
-        onStateChange: function(e){
-          if (e.data === YT.PlayerState.PLAYING) {
-            setPulse(false);
-            setPlayIcon(true);
-          } else if (e.data === YT.PlayerState.PAUSED) {
-            setPlayIcon(false);
-            if (!intentionalPause) setPulse(true);
-          } else if (e.data === YT.PlayerState.BUFFERING) {
-            setPulse(false);
-          } else if (e.data === YT.PlayerState.ENDED) {
-            loadAndPlay(index + 1);
-          }
-        },
-        onError: function(){
-          setPulse(true);
-          setPlayIcon(false);
-        }
-      }
-    });
-  };
-
-  var apiScript = document.createElement('script');
-  apiScript.src = 'https://www.youtube.com/iframe_api';
-  document.head.appendChild(apiScript);
+  syncVolume();
   renderTrack();
+  audio.src = TRACKS[0].src;
+  try { audio.load(); } catch (err) {}
+  updateProgress();
+  syncPlayIcon();
 })();
 
 (function streakCounter(){
