@@ -416,6 +416,39 @@ body{padding-bottom:92px}
 .polaroid .photo-frame{border-radius:18px;max-height:400px}
 .polaroid .photo-fallback{border-radius:12px}
 
+html.flash-locked,body.flash-locked{overflow:hidden}
+.flash-overlay{
+  position:fixed;inset:0;z-index:9990;background:#000;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  padding:24px 20px;overflow:hidden;overscroll-behavior:contain;
+}
+.flash-stage{width:100%;max-width:920px;text-align:center;padding-bottom:48px}
+.flash-phrase{max-width:92vw;margin:0 auto;line-height:1.3;color:#eaf4ff}
+.flash-word-nothing{color:#7dd3fc}
+.flash-word-everything{color:#ffb6d9;text-shadow:0 0 18px rgba(255,182,217,.65),0 0 46px rgba(255,182,217,.28)}
+.flash-v1{font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(2.3rem,9vw,4.3rem);transform:rotate(-1.5deg)}
+.flash-v2{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:clamp(1.35rem,6vw,2.3rem);letter-spacing:.02em;transform:rotate(1deg)}
+.flash-v3{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:clamp(1.7rem,7.5vw,3.2rem);transform:rotate(-1deg)}
+.flash-v4{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(1.45rem,6.5vw,2.8rem);letter-spacing:.04em;transform:rotate(1.5deg)}
+.flash-v5{font-family:'Courier New',Courier,monospace;font-weight:700;font-size:clamp(1.4rem,6vw,2.5rem);transform:rotate(-2deg)}
+.flash-v6{font-family:'Palatino Linotype',Palatino,Georgia,serif;font-size:clamp(1.6rem,7vw,3rem);transform:rotate(1deg)}
+.flash-v7{font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(2rem,8.5vw,3.9rem);transform:rotate(-1deg)}
+.flash-final{
+  font-family:'Dancing Script',cursive;font-weight:700;
+  font-size:clamp(2.7rem,11vw,5.4rem);line-height:1.18;color:#ffb6d9;
+  text-shadow:0 0 22px rgba(255,182,217,.65),0 0 60px rgba(255,182,217,.3);
+  max-width:92vw;margin:0 auto;
+}
+.flash-final span{display:block}
+.flash-skip{
+  position:absolute;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));
+  cursor:pointer;background:transparent;color:#7dd3fc;
+  border:1px solid rgba(125,211,252,.55);border-radius:999px;
+  font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.1em;
+  padding:10px 18px;min-height:40px;
+}
+.flash-skip:hover{border-color:#7dd3fc;text-shadow:0 0 10px rgba(125,211,252,.7)}
+
 @media (min-width:640px){
   section{padding-top:84px}
   .grid{grid-template-columns:1fr 1fr}
@@ -427,6 +460,7 @@ body{padding-bottom:92px}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .flash-phrase,.flash-final{transform:none !important;transition:opacity .6s ease !important}
 }
 </style>
 </head>
@@ -450,6 +484,14 @@ body{padding-bottom:92px}
 <script>
 try{if(sessionStorage.getItem('sunshine_unlocked')==='1'){document.getElementById('gate-overlay').hidden=true;document.body.classList.remove('locked');}}catch(err){}
 </script>
+
+<div class="flash-overlay" id="flash-overlay" hidden role="dialog" aria-modal="true" aria-label="A message for you">
+  <div class="flash-stage">
+    <p class="flash-phrase" id="flash-phrase" aria-live="polite"></p>
+    <p class="flash-final" id="flash-final" hidden><span>You are not nothing.</span><span>You are everything.</span></p>
+  </div>
+  <button type="button" class="flash-skip" id="flash-skip">Skip</button>
+</div>
 
 <section id="screen-mood" class="screen" tabindex="-1" aria-labelledby="mood-title">
   <div class="screen-inner">
@@ -974,7 +1016,10 @@ function startOfDay(date){
   var okayHomeBtn = document.getElementById('okay-home-btn');
   var changeMoodBtn = document.getElementById('change-mood-btn');
   var navMoodLink = document.getElementById('nav-mood-link');
-  if (moodNothingBtn) moodNothingBtn.addEventListener('click', enterNothing);
+  if (moodNothingBtn) moodNothingBtn.addEventListener('click', function(){
+    if (window.SunshineFlash && window.SunshineFlash.start) window.SunshineFlash.start();
+    else enterNothing();
+  });
   if (moodAngryBtn) moodAngryBtn.addEventListener('click', enterBadDay);
   if (moodOkayBtn) moodOkayBtn.addEventListener('click', enterOkay);
   if (skipLink) skipLink.addEventListener('click', function(e){ e.preventDefault(); goHome(); });
@@ -982,6 +1027,94 @@ function startOfDay(date){
   if (okayHomeBtn) okayHomeBtn.addEventListener('click', goHome);
   if (changeMoodBtn) changeMoodBtn.addEventListener('click', enterMood);
   if (navMoodLink) navMoodLink.addEventListener('click', function(e){ e.preventDefault(); enterMood(); });
+})();
+
+(function sunshineFlash(){
+  var overlay = document.getElementById('flash-overlay');
+  var phraseEl = document.getElementById('flash-phrase');
+  var finalEl = document.getElementById('flash-final');
+  var skipBtn = document.getElementById('flash-skip');
+  if (!overlay || !phraseEl || !finalEl || !skipBtn) return;
+  var PHRASES = [
+    { t: 'you are nothing but everything to me', d: 400 },
+    { t: 'feeling like nothing, still my everything', d: 400 },
+    { t: 'nothing about you is nothing', d: 400 },
+    { t: 'on nothing days you are still everything', d: 400 },
+    { t: 'they see nothing, I see everything', d: 700 },
+    { t: 'not nothing, never nothing, always everything', d: 1000 },
+    { t: 'E is not nothing, E is everything constant', d: 1400 }
+  ];
+  var reduced = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var timers = [];
+  var active = false;
+
+  function isReduced(){ return !!(reduced && reduced.matches); }
+  function durationFor(d){ return isReduced() ? Math.max(d, 1600) : d; }
+  function highlighted(text){
+    var escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return escaped
+      .replace(/\bnothing\b/gi, '<span class="flash-word-nothing">nothing</span>')
+      .replace(/\beverything\b/gi, '<span class="flash-word-everything">everything</span>');
+  }
+  function clearTimers(){
+    timers.forEach(function(id){ clearTimeout(id); });
+    timers = [];
+  }
+  function finish(){
+    if (!active) return;
+    active = false;
+    clearTimers();
+    overlay.hidden = true;
+    finalEl.hidden = true;
+    phraseEl.hidden = false;
+    phraseEl.style.opacity = '';
+    document.documentElement.classList.remove('flash-locked');
+    if (document.body) document.body.classList.remove('flash-locked');
+    if (window.SunshineScreens && window.SunshineScreens.enterNothing) window.SunshineScreens.enterNothing();
+  }
+  function showFinal(){
+    phraseEl.hidden = true;
+    finalEl.hidden = false;
+    timers.push(setTimeout(finish, 3000));
+  }
+  function showPhrase(index){
+    if (!active) return;
+    if (index >= PHRASES.length) { showFinal(); return; }
+    var phrase = PHRASES[index];
+    finalEl.hidden = true;
+    phraseEl.hidden = false;
+    phraseEl.className = 'flash-phrase flash-v' + (index + 1);
+    phraseEl.innerHTML = highlighted(phrase.t);
+    if (isReduced()) {
+      phraseEl.style.opacity = '0';
+      window.requestAnimationFrame(function(){
+        window.requestAnimationFrame(function(){ phraseEl.style.opacity = '1'; });
+      });
+    } else {
+      phraseEl.style.opacity = '';
+    }
+    timers.push(setTimeout(function(){ showPhrase(index + 1); }, durationFor(phrase.d)));
+  }
+  function start(){
+    if (active) return;
+    active = true;
+    overlay.hidden = false;
+    document.documentElement.classList.add('flash-locked');
+    if (document.body) document.body.classList.add('flash-locked');
+    try { skipBtn.focus({ preventScroll: true }); } catch (err) {}
+    showPhrase(0);
+  }
+
+  skipBtn.addEventListener('click', finish);
+  overlay.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' || e.key === 'Esc') finish();
+  });
+
+  window.SunshineFlash = {
+    start: start,
+    skip: finish,
+    isActive: function(){ return active; }
+  };
 })();
 
 (function badDayGames(){
