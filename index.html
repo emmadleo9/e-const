@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="e-const — a quiet corner for encouragement.">
+<title>e-const</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%23ffb6d9'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0c;
+  --panel:#111014;
+  --panel-2:#16131a;
+  --pink:#ffb6d9;
+  --pink-hot:#ff8fc0;
+  --pink-soft:#ffe3f0;
+  --text:#fff5fa;
+  --muted:#c9a9bb;
+  --glow:0 0 22px rgba(255,182,217,.45),0 0 60px rgba(255,182,217,.16);
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(700px 420px at 15% -5%,rgba(255,182,217,.13),transparent 60%),
+    radial-gradient(700px 420px at 90% 30%,rgba(255,143,192,.09),transparent 60%),
+    var(--bg);
+  color:var(--text);
+  font-family:'JetBrains Mono',ui-monospace,monospace;
+  font-size:16px;
+  line-height:1.65;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+::selection{background:var(--pink);color:#0a0a0c}
+[hidden]{display:none !important}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:6px}
+h1,h2,h3,.cursive{
+  font-family:'Dancing Script',cursive;
+  color:var(--pink);
+  text-shadow:0 0 18px rgba(255,182,217,.55),0 0 46px rgba(255,182,217,.22);
+  font-weight:700;
+  line-height:1.15;
+}
+.wrap{width:100%;max-width:980px;margin:0 auto;padding:0 20px}
+section{padding:64px 0 8px;scroll-margin-top:24px}
+.section-title{font-size:clamp(2.1rem,7vw,3.1rem);text-align:center}
+.section-sub{text-align:center;color:var(--muted);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;margin-top:8px}
+.eyebrow{text-align:center;color:var(--pink-hot);font-size:.72rem;letter-spacing:.32em;text-transform:uppercase}
+
+nav{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+  padding:22px 20px 0;
+}
+nav a{
+  color:var(--muted);text-decoration:none;font-size:.78rem;letter-spacing:.08em;
+  border:1px solid rgba(255,182,217,.28);border-radius:999px;padding:7px 14px;
+  transition:color .25s,border-color .25s,box-shadow .25s;
+}
+nav a:hover{color:var(--pink);border-color:var(--pink);box-shadow:var(--glow)}
+
+.hero{text-align:center;padding-top:56px}
+.hero h1{font-size:clamp(3.4rem,14vw,6.2rem);margin-top:10px}
+.hero .subtitle{font-size:clamp(1rem,4.4vw,1.35rem);color:var(--pink-soft);margin-top:14px}
+.hero .subtitle .pink{color:var(--pink);text-shadow:0 0 14px rgba(255,182,217,.6)}
+.days-card{
+  margin:38px auto 0;max-width:420px;
+  background:linear-gradient(160deg,var(--panel-2),var(--panel));
+  border:1px solid rgba(255,182,217,.45);border-radius:var(--radius);
+  padding:24px 20px 20px;box-shadow:var(--glow);
+}
+.days-card .big{font-family:'Dancing Script',cursive;font-size:3.4rem;color:var(--pink);line-height:1;text-shadow:0 0 20px rgba(255,182,217,.6)}
+.days-card .label{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.days-card .since{font-size:.8rem;color:var(--pink-soft);margin-top:8px}
+.hero .scroll-hint{margin-top:36px;color:var(--muted);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+
+.btn-pink{
+  display:inline-block;cursor:pointer;border:none;
+  background:linear-gradient(135deg,var(--pink),var(--pink-hot));
+  color:#0a0a0c;font-family:'JetBrains Mono',monospace;font-weight:700;
+  font-size:1rem;border-radius:999px;padding:18px 34px;
+  box-shadow:0 0 26px rgba(255,182,217,.5),0 0 70px rgba(255,182,217,.22);
+  transition:transform .2s,box-shadow .2s;
+  max-width:100%;
+}
+.btn-pink:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 0 34px rgba(255,182,217,.75),0 0 90px rgba(255,182,217,.3)}
+.btn-pink:active{transform:scale(.98)}
+.bad-day-zone{text-align:center}
+.bad-day-panel{
+  margin:34px auto 0;max-width:560px;text-align:center;
+  background:linear-gradient(165deg,var(--panel-2),var(--panel));
+  border:1px solid rgba(255,182,217,.5);border-radius:var(--radius);
+  padding:36px 24px 30px;box-shadow:var(--glow);
+  animation:rise .5s ease both;
+}
+.bad-day-panel.open{animation:rise .5s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.breathe-circle{
+  width:128px;height:128px;border-radius:50%;margin:6px auto 20px;
+  background:radial-gradient(circle at 35% 35%,#ffd9ec,var(--pink) 55%,var(--pink-hot));
+  box-shadow:0 0 34px rgba(255,182,217,.65),0 0 90px rgba(255,182,217,.3);
+  animation:breathe 8s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+.breathe-label{font-family:'Dancing Script',cursive;font-size:1.7rem;color:var(--pink);min-height:1.4em;margin-bottom:20px}
+.reminders{list-style:none;text-align:left;max-width:440px;margin:0 auto;display:grid;gap:12px}
+.reminders li{
+  border-left:3px solid var(--pink);padding:6px 0 6px 16px;
+  color:var(--pink-soft);font-size:.95rem;background:rgba(255,182,217,.05);border-radius:0 10px 10px 0;
+}
+
+.terminal{
+  margin-top:34px;background:#050506;border:2px solid var(--pink);border-radius:14px;
+  box-shadow:var(--glow),inset 0 0 34px rgba(255,182,217,.06);
+  overflow:hidden;cursor:pointer;text-align:left;
+}
+.terminal-bar{
+  display:flex;align-items:center;gap:8px;
+  background:#141017;border-bottom:1px solid rgba(255,182,217,.4);
+  padding:11px 16px;font-size:.78rem;color:var(--pink-soft);
+}
+.dot{width:11px;height:11px;border-radius:50%;flex:none}
+.dot.a{background:var(--pink);box-shadow:0 0 8px rgba(255,182,217,.8)}
+.dot.b{background:var(--pink-hot)}
+.dot.c{background:#4a3f4a}
+.terminal-bar .path{margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.terminal-body{padding:26px 22px 30px;min-height:215px}
+.terminal-command{color:var(--pink);font-size:.88rem;margin-bottom:18px}
+.terminal-command .prompt{color:var(--pink-hot);font-weight:700}
+.quote-text{
+  font-family:'Dancing Script',cursive;font-weight:600;
+  font-size:clamp(1.65rem,6vw,2.4rem);line-height:1.35;color:var(--pink);
+  text-shadow:0 0 16px rgba(255,182,217,.55);
+  min-height:3.1em;
+}
+.cursor{display:inline-block;width:.55ch;color:var(--pink);animation:blink 1s steps(1) infinite}
+@keyframes blink{0%,55%{opacity:1}56%,100%{opacity:0}}
+.terminal-hint{margin-top:20px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+.grid{display:grid;gap:18px;margin-top:34px}
+.card{
+  background:linear-gradient(165deg,var(--panel-2),var(--panel));
+  border:1px solid rgba(255,182,217,.4);border-radius:var(--radius);
+  padding:24px 22px;box-shadow:0 0 18px rgba(255,182,217,.12);
+}
+.card h3{font-size:1.9rem;margin-bottom:16px}
+.cassette{position:relative;border-color:rgba(255,182,217,.65);box-shadow:var(--glow);overflow:hidden}
+.cassette::before,.cassette::after{
+  content:"";position:absolute;width:9px;height:9px;border-radius:50%;
+  background:#0a0a0c;border:1px solid rgba(255,182,217,.7);top:10px;
+}
+.cassette::before{left:10px}
+.cassette::after{right:10px}
+.tape-window{
+  border:1px solid rgba(255,182,217,.55);border-radius:12px;
+  background:rgba(255,182,217,.05);
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 26px;margin-bottom:20px;
+}
+.reel{
+  width:52px;height:52px;border-radius:50%;flex:none;
+  border:2px solid var(--pink);
+  background:repeating-conic-gradient(var(--pink) 0deg 18deg,transparent 18deg 60deg);
+  box-shadow:inset 0 0 0 7px #0a0a0c,0 0 12px rgba(255,182,217,.45);
+  animation:spin 7s linear infinite;
+}
+.reel.right{animation-duration:4.5s}
+@keyframes spin{to{transform:rotate(360deg)}}
+ol.tracks,ul.artists{list-style:none;display:grid;gap:6px}
+ol.tracks{counter-reset:track}
+ol.tracks li{
+  counter-increment:track;display:flex;align-items:baseline;gap:14px;
+  padding:10px 6px;border-bottom:1px dashed rgba(255,182,217,.25);
+}
+ol.tracks li:last-child{border-bottom:none}
+ol.tracks li::before{
+  content:counter(track,decimal-leading-zero);
+  color:var(--pink-hot);font-weight:700;font-size:.85rem;flex:none;
+}
+.track-name{color:var(--text);font-size:.98rem}
+.track-artist{color:var(--muted);font-size:.8rem}
+ul.artists li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 6px;border-bottom:1px dashed rgba(255,182,217,.25)}
+ul.artists li:last-child{border-bottom:none}
+.artist-name{color:var(--text)}
+.plays{color:var(--pink);font-weight:700;white-space:nowrap;font-size:.9rem}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin-top:4px}
+.stat-num{font-family:'Dancing Script',cursive;font-size:clamp(1.7rem,6vw,2.4rem);color:var(--pink);line-height:1.1;text-shadow:0 0 14px rgba(255,182,217,.5)}
+.stat-label{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.taste-bar{height:12px;border-radius:999px;background:rgba(255,182,217,.14);border:1px solid rgba(255,182,217,.4);overflow:hidden;margin:14px 0 10px}
+.taste-fill{height:100%;width:86%;border-radius:999px;background:linear-gradient(90deg,var(--pink-hot),var(--pink));box-shadow:0 0 16px rgba(255,182,217,.7)}
+.taste-note{font-family:'Dancing Script',cursive;font-size:1.35rem;color:var(--pink);margin-top:12px;line-height:1.35}
+.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px}
+.tag{
+  font-size:.78rem;color:var(--pink);border:1px solid var(--pink);border-radius:999px;
+  padding:6px 14px;background:rgba(255,182,217,.07);transition:background .25s,color .25s;
+}
+.tag:hover{background:var(--pink);color:#0a0a0c}
+
+.streak-zone{text-align:center}
+.streak-card{
+  margin:34px auto 0;max-width:560px;
+  background:linear-gradient(165deg,var(--panel-2),var(--panel));
+  border:1px solid rgba(255,182,217,.5);border-radius:var(--radius);
+  padding:32px 24px;box-shadow:var(--glow);
+}
+.streak-numbers{display:flex;justify-content:center;gap:44px;margin-bottom:24px;flex-wrap:wrap}
+.streak-num{font-family:'Dancing Script',cursive;font-size:3.2rem;color:var(--pink);line-height:1;text-shadow:0 0 18px rgba(255,182,217,.6)}
+.streak-label{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.streak-message{color:var(--pink-soft);font-size:.92rem;min-height:1.7em;margin-top:18px}
+.streak-last{color:var(--muted);font-size:.78rem;margin-top:6px}
+
+.gallery-grid{display:grid;gap:16px;margin-top:34px}
+.placeholder{
+  aspect-ratio:4/3;border:2px dashed rgba(255,182,217,.45);border-radius:var(--radius);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  color:var(--muted);background:rgba(255,182,217,.03);text-align:center;padding:20px;
+}
+.placeholder .ph-title{font-family:'Dancing Script',cursive;font-size:1.6rem;color:var(--pink)}
+.placeholder .ph-sub{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase}
+
+footer{text-align:center;padding:80px 20px 54px}
+footer .for-e{font-family:'Dancing Script',cursive;font-size:clamp(1.8rem,6vw,2.6rem);color:var(--pink);text-shadow:0 0 18px rgba(255,182,217,.55)}
+footer .tiny{margin-top:14px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#6f5a68}
+
+@media (min-width:640px){
+  section{padding-top:84px}
+  .grid{grid-template-columns:1fr 1fr}
+  .grid .wide{grid-column:1/-1}
+  .gallery-grid{grid-template-columns:repeat(3,1fr)}
+  .terminal-body{min-height:195px}
+  .quote-text{min-height:2.7em}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections">
+  <a href="#bad-day">Bad Day</a>
+  <a href="#quotes">Quotes</a>
+  <a href="#music">Music</a>
+  <a href="#streak">Streak</a>
+  <a href="#gallery">Gallery</a>
+</nav>
+
+<header class="hero wrap" id="top">
+  <p class="eyebrow">e-const · a constant thing</p>
+  <h1>Hi Sunshine</h1>
+  <p class="subtitle">You are <span class="pink">not nothing.</span></p>
+  <div class="days-card">
+    <div class="big">Day <span id="day-number">1</span></div>
+    <div class="label">and counting</div>
+    <p class="since"><span id="days-since">0</span> days since 2026-01-01</p>
+  </div>
+  <p class="scroll-hint">scroll, sunshine ↓</p>
+</header>
+
+<main class="wrap">
+
+  <section id="bad-day" aria-labelledby="bad-day-title">
+    <p class="eyebrow">for the hard days</p>
+    <h2 class="section-title" id="bad-day-title">Bad Day Button</h2>
+    <p class="section-sub">press it · breathe · stay a while</p>
+    <div class="bad-day-zone" style="margin-top:34px">
+      <button type="button" class="btn-pink" id="bad-day-btn" aria-expanded="false" aria-controls="bad-day-panel">I feel like nothing today</button>
+      <div class="bad-day-panel" id="bad-day-panel" hidden>
+        <div class="breathe-circle" aria-hidden="true"></div>
+        <p class="breathe-label" id="breathe-label" aria-live="polite">breathe in…</p>
+        <ul class="reminders">
+          <li>You are not nothing — not today, not any day.</li>
+          <li>A bad day is a day, not a verdict on you.</li>
+          <li>You were believed in before it worked. That hasn't changed.</li>
+          <li>Rest counts. Tired showing-up counts double.</li>
+          <li>Stay. Breathe. Tomorrow-you is glad you did.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="quotes" aria-labelledby="quotes-title">
+    <p class="eyebrow">from emmad, on repeat</p>
+    <h2 class="section-title" id="quotes-title">Quote Terminal</h2>
+    <p class="section-sub">lines that stay · tap for the next one</p>
+    <div class="terminal" id="quote-terminal" role="button" tabindex="0" aria-label="Quote terminal. Activate for the next quote.">
+      <div class="terminal-bar">
+        <span class="dot a"></span><span class="dot b"></span><span class="dot c"></span>
+        <span class="path">emmad@kryvnexus: ~/quotes</span>
+      </div>
+      <div class="terminal-body">
+        <p class="terminal-command"><span class="prompt">&gt;</span> quotes --from emmad</p>
+        <p class="quote-text"><span id="evelyn-quote"></span><span class="cursor" aria-hidden="true">▌</span></p>
+        <p class="terminal-hint">tap for next quote ↻</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="music" aria-labelledby="music-title">
+    <p class="eyebrow">press play, always</p>
+    <h2 class="section-title" id="music-title">Music Room</h2>
+    <p class="section-sub">Her 2026 Soundtrack</p>
+
+    <div class="grid">
+      <article class="card cassette">
+        <div class="tape-window" aria-hidden="true">
+          <span class="reel"></span>
+          <span class="reel right"></span>
+        </div>
+        <h3>Top Tracks</h3>
+        <ol class="tracks">
+          <li><span><span class="track-name">S&amp;M (HARDTEKK SLOWED)</span><br><span class="track-artist">HUSSINBEATS</span></span></li>
+          <li><span><span class="track-name">MOUNTAINS</span><br><span class="track-artist">Stray Kids</span></span></li>
+          <li><span><span class="track-name">Red Lights</span><br><span class="track-artist">Stray Kids</span></span></li>
+          <li><span><span class="track-name">we were so close to the stars</span><br><span class="track-artist">plums</span></span></li>
+          <li><span><span class="track-name">Take Me To The</span><br><span class="track-artist">Ian Asher</span></span></li>
+        </ol>
+      </article>
+
+      <article class="card">
+        <h3>Top Artists</h3>
+        <ul class="artists">
+          <li><span class="artist-name">Stray Kids</span><span class="plays">1415 plays</span></li>
+          <li><span class="artist-name">Alan Walker</span><span class="plays">221 plays</span></li>
+          <li><span class="artist-name">HUSSINBEATS</span><span class="plays">111 plays</span></li>
+          <li><span class="artist-name">DAMAGE</span><span class="plays">76 plays</span></li>
+          <li><span class="artist-name">Myles Smith</span><span class="plays">73 plays</span></li>
+        </ul>
+        <h3 style="margin-top:28px">Moods</h3>
+        <div class="tags">
+          <span class="tag">Powerful</span>
+          <span class="tag">Energetic</span>
+          <span class="tag">Romantic</span>
+          <span class="tag">Dancy</span>
+          <span class="tag">Frantic</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>2026 So Far</h3>
+        <div class="stats-grid">
+          <div><div class="stat-num">3873</div><div class="stat-label">plays</div></div>
+          <div><div class="stat-num">117</div><div class="stat-label">active days</div></div>
+          <div><div class="stat-num">185</div><div class="stat-label">hours</div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Taste Twin</h3>
+        <p><span class="artist-name">Alan Walker</span> <span class="plays">86%</span></p>
+        <div class="taste-bar" role="img" aria-label="Taste match with Alan Walker: 86 percent"><div class="taste-fill"></div></div>
+        <p class="taste-note">86% same taste. The other 14% is why we talk.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="streak" aria-labelledby="streak-title">
+    <p class="eyebrow">come back tomorrow</p>
+    <h2 class="section-title" id="streak-title">Streak Counter</h2>
+    <p class="section-sub">one little tap a day</p>
+    <div class="streak-zone">
+      <div class="streak-card">
+        <div class="streak-numbers">
+          <div><div class="streak-num" id="streak-count">0</div><div class="streak-label">day streak</div></div>
+          <div><div class="streak-num" id="total-count">0</div><div class="streak-label">total visits</div></div>
+        </div>
+        <button type="button" class="btn-pink" id="streak-btn">I opened this today</button>
+        <p class="streak-message" id="streak-message" aria-live="polite"></p>
+        <p class="streak-last" id="streak-last"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" aria-labelledby="gallery-title">
+    <p class="eyebrow">kept for later</p>
+    <h2 class="section-title" id="gallery-title">Gallery</h2>
+    <p class="section-sub">placeholders · memories loading…</p>
+    <div class="gallery-grid">
+      <div class="placeholder"><span class="ph-title">a memory will live here</span><span class="ph-sub">coming soon</span></div>
+      <div class="placeholder"><span class="ph-title">a memory will live here</span><span class="ph-sub">coming soon</span></div>
+      <div class="placeholder"><span class="ph-title">a memory will live here</span><span class="ph-sub">coming soon</span></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p class="for-e">For E. - you know which lines are yours.</p>
+  <p class="tiny">e-const · always</p>
+</footer>
+
+<script>
+'use strict';
+
+function startOfDay(date){
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+}
+
+(function daysCounter(){
+  var start = new Date(2026, 0, 1);
+  var diffDays = Math.floor((startOfDay(new Date()) - start) / 86400000);
+  var dayNumberEl = document.getElementById('day-number');
+  var daysSinceEl = document.getElementById('days-since');
+  if (dayNumberEl) dayNumberEl.textContent = String(Math.max(diffDays + 1, 1));
+  if (daysSinceEl) daysSinceEl.textContent = String(Math.max(diffDays, 0));
+})();
+
+(function badDayPanel(){
+  var btn = document.getElementById('bad-day-btn');
+  var panel = document.getElementById('bad-day-panel');
+  var label = document.getElementById('breathe-label');
+  var breathing = false;
+  var breatheTimer = null;
+  if (!btn || !panel) return;
+  function setBreathing(on){
+    breathing = on;
+    if (breatheTimer) { clearInterval(breatheTimer); breatheTimer = null; }
+    if (on && label) {
+      label.textContent = 'breathe in…';
+      var phase = 0;
+      breatheTimer = setInterval(function(){
+        phase = 1 - phase;
+        label.textContent = phase ? 'breathe out…' : 'breathe in…';
+      }, 4000);
+    }
+  }
+  btn.addEventListener('click', function(){
+    var willOpen = panel.hidden;
+    panel.hidden = !willOpen;
+    panel.classList.toggle('open', willOpen);
+    btn.setAttribute('aria-expanded', String(willOpen));
+    setBreathing(willOpen);
+    if (willOpen) {
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  });
+})();
+
+var quotes = [
+  'You are not nothing — not on your good days, and not on your bad ones either.',
+  'A constant doesn’t stop being a constant because today was hard.',
+  'You were believed in before it worked. That belief doesn’t expire.',
+  'Your worth was never waiting on proof.',
+  'Even on the days you feel like nothing, you are still someone’s whole sky.',
+  'Showing up tired still counts as showing up.',
+  'You don’t have to become something else to matter.',
+  'Bad days are weather. They pass. You remain.',
+  'The fact that you keep going is the proof — not the reward for it.',
+  'You are allowed to rest without disappearing.',
+  'Nothing about a hard day can erase a whole person.',
+  'I believed in you at the start. I believe in you now. Same constant.',
+  'You are not behind. You are not nothing. You are still becoming.',
+  'Small steps on bad days are still steps — and they count double.',
+  'If nobody told you today: you matter, enormously, exactly as you are.'
+];
+
+(function quoteTerminal(){
+  var terminal = document.getElementById('quote-terminal');
+  var quoteEl = document.getElementById('evelyn-quote');
+  if (!terminal || !quoteEl || !quotes.length) return;
+  var index = 0;
+  var generation = 0;
+  var timer = null;
+  function clearTimer(){ if (timer) { clearTimeout(timer); timer = null; } }
+  function schedule(fn, ms){ clearTimer(); timer = setTimeout(fn, ms); }
+  function typeQuote(){
+    var gen = generation;
+    var text = quotes[index];
+    var i = 0;
+    quoteEl.textContent = '';
+    function step(){
+      if (gen !== generation) return;
+      quoteEl.textContent = text.slice(0, ++i);
+      if (i < text.length) schedule(step, 42);
+      else schedule(eraseQuote, 3200);
+    }
+    step();
+  }
+  function eraseQuote(){
+    var gen = generation;
+    var text = quotes[index];
+    var i = text.length;
+    function step(){
+      if (gen !== generation) return;
+      quoteEl.textContent = text.slice(0, --i);
+      if (i > 0) schedule(step, 16);
+      else { index = (index + 1) % quotes.length; schedule(typeQuote, 320); }
+    }
+    step();
+  }
+  function nextQuote(){
+    generation++;
+    clearTimer();
+    index = (index + 1) % quotes.length;
+    typeQuote();
+  }
+  terminal.addEventListener('click', nextQuote);
+  terminal.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nextQuote(); }
+  });
+  typeQuote();
+})();
+
+(function streakCounter(){
+  var STORAGE_KEY = 'econst-streak-data';
+  var btn = document.getElementById('streak-btn');
+  var streakEl = document.getElementById('streak-count');
+  var totalEl = document.getElementById('total-count');
+  var messageEl = document.getElementById('streak-message');
+  var lastEl = document.getElementById('streak-last');
+  if (!btn || !streakEl || !totalEl || !messageEl) return;
+
+  function dateKey(date){
+    var m = String(date.getMonth() + 1).padStart(2, '0');
+    var d = String(date.getDate()).padStart(2, '0');
+    return date.getFullYear() + '-' + m + '-' + d;
+  }
+  function shiftedKey(days){
+    var date = new Date();
+    date.setDate(date.getDate() + days);
+    return dateKey(date);
+  }
+  function loadState(){
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return { streak: 0, totalVisits: 0, lastVisit: null };
+      var parsed = JSON.parse(raw);
+      return {
+        streak: Number(parsed.streak) || 0,
+        totalVisits: Number(parsed.totalVisits) || 0,
+        lastVisit: typeof parsed.lastVisit === 'string' ? parsed.lastVisit : null
+      };
+    } catch (err) {
+      return { streak: 0, totalVisits: 0, lastVisit: null };
+    }
+  }
+  function saveState(){
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (err) {}
+  }
+  var state = loadState();
+  var streakWasBroken = false;
+  var today = dateKey(new Date());
+  var yesterday = shiftedKey(-1);
+
+  function render(message){
+    streakEl.textContent = String(state.streak);
+    totalEl.textContent = String(state.totalVisits);
+    messageEl.textContent = message || '';
+    if (lastEl) lastEl.textContent = state.lastVisit ? 'last check-in: ' + state.lastVisit : 'no check-ins yet';
+  }
+
+  if (!state.lastVisit) {
+    render('Tap when you open this today to start your streak.');
+  } else if (state.lastVisit === today) {
+    render('Checked in today. Streak secured — come back tomorrow to keep it glowing.');
+  } else if (state.lastVisit === yesterday) {
+    render('Yesterday’s streak is still alive. Tap today to extend it.');
+  } else {
+    if (state.streak > 0) streakWasBroken = true;
+    state.streak = 0;
+    saveState();
+    render('Streak broke, worth didn’t.');
+  }
+
+  btn.addEventListener('click', function(){
+    var nowKey = dateKey(new Date());
+    var yKey = shiftedKey(-1);
+    if (state.lastVisit === nowKey) {
+      render('Already counted today — glowing streak saved for tomorrow too.');
+      return;
+    }
+    var wasYesterday = state.lastVisit === yKey;
+    var wasBroken = streakWasBroken && !wasYesterday;
+    state.streak = wasYesterday ? state.streak + 1 : 1;
+    state.totalVisits += 1;
+    state.lastVisit = nowKey;
+    streakWasBroken = false;
+    saveState();
+    if (wasBroken) render('Streak broke, worth didn’t. New streak started today.');
+    else if (wasYesterday) render('Yesterday + today = still glowing. Streak extended.');
+    else if (state.totalVisits === 1) render('Day one logged. Every streak starts somewhere.');
+    else render('Logged for today. Small, consistent proof.');
+  });
+})();
+</script>
+</body>
+</html>
