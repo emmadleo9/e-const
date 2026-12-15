@@ -1551,7 +1551,7 @@ var quotes = [
 })();
 
 (function streakCounter(){
-  var STORAGE_KEY = 'econst-streak-data';
+  var STORAGE_KEY = 'sunshine_data_v1';
   var btn = document.getElementById('streak-btn');
   var streakEl = document.getElementById('streak-count');
   var totalEl = document.getElementById('total-count');
@@ -1569,66 +1569,89 @@ var quotes = [
     date.setDate(date.getDate() + days);
     return dateKey(date);
   }
+  function emptyState(){ return { streak: 0, total: 0, lastDate: null }; }
   function loadState(){
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return { streak: 0, totalVisits: 0, lastVisit: null };
+      if (!raw) return emptyState();
       var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return emptyState();
       return {
         streak: Number(parsed.streak) || 0,
-        totalVisits: Number(parsed.totalVisits) || 0,
-        lastVisit: typeof parsed.lastVisit === 'string' ? parsed.lastVisit : null
+        total: Number(parsed.total) || 0,
+        lastDate: typeof parsed.lastDate === 'string' ? parsed.lastDate : null
       };
     } catch (err) {
-      return { streak: 0, totalVisits: 0, lastVisit: null };
+      return emptyState();
     }
   }
-  function saveState(){
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (err) {}
-  }
+
   var state = loadState();
-  var streakWasBroken = false;
+  var loadedData = { streak: state.streak, total: state.total, lastDate: state.lastDate };
   var today = dateKey(new Date());
   var yesterday = shiftedKey(-1);
+  console.log('[sunshine streak] loaded:', loadedData, 'today:', today, 'yesterday:', yesterday);
 
+  function saveState(){
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ streak: state.streak, total: state.total, lastDate: state.lastDate })); } catch (err) {}
+  }
+  function reconcile(){
+    var todayKey = dateKey(new Date());
+    var yesterdayKey = shiftedKey(-1);
+    if (!state.lastDate) {
+      state.streak = 1;
+      state.total = 1;
+      state.lastDate = todayKey;
+      saveState();
+      return 'first';
+    }
+    if (state.lastDate >= todayKey) {
+      return 'same';
+    }
+    if (state.lastDate === yesterdayKey) {
+      state.streak += 1;
+      state.total += 1;
+      state.lastDate = todayKey;
+      saveState();
+      return 'extended';
+    }
+    var hadStreak = state.streak > 0;
+    state.streak = 1;
+    state.total += 1;
+    state.lastDate = todayKey;
+    saveState();
+    return hadStreak ? 'broken' : 'logged';
+  }
+  function messageFor(kind){
+    if (kind === 'first') return 'Day one logged. Every streak starts somewhere.';
+    if (kind === 'same') return 'Checked in today. Streak secured — come back tomorrow to keep it glowing.';
+    if (kind === 'extended') return 'Yesterday + today = still glowing. Streak extended.';
+    if (kind === 'broken') return 'Streak broke, worth didn’t. New streak started today.';
+    return 'Logged for today. Small, consistent proof.';
+  }
+  function syncButton(){
+    if (state.lastDate === dateKey(new Date())) {
+      btn.disabled = true;
+      btn.textContent = 'Counted for today, Sunshine';
+    } else {
+      btn.disabled = false;
+      btn.textContent = 'I opened this today';
+    }
+  }
   function render(message){
     streakEl.textContent = String(state.streak);
-    totalEl.textContent = String(state.totalVisits);
+    totalEl.textContent = String(state.total);
     messageEl.textContent = message || '';
-    if (lastEl) lastEl.textContent = state.lastVisit ? 'last check-in: ' + state.lastVisit : 'no check-ins yet';
+    if (lastEl) lastEl.textContent = state.lastDate ? 'last check-in: ' + state.lastDate : 'no check-ins yet';
+    syncButton();
   }
 
-  if (!state.lastVisit) {
-    render('Tap when you open this today to start your streak.');
-  } else if (state.lastVisit === today) {
-    render('Checked in today. Streak secured — come back tomorrow to keep it glowing.');
-  } else if (state.lastVisit === yesterday) {
-    render('Yesterday’s streak is still alive. Tap today to extend it.');
-  } else {
-    if (state.streak > 0) streakWasBroken = true;
-    state.streak = 0;
-    saveState();
-    render('Streak broke, worth didn’t.');
-  }
+  render(messageFor(reconcile()));
 
   btn.addEventListener('click', function(){
-    var nowKey = dateKey(new Date());
-    var yKey = shiftedKey(-1);
-    if (state.lastVisit === nowKey) {
-      render('Already counted today — glowing streak saved for tomorrow too.');
-      return;
-    }
-    var wasYesterday = state.lastVisit === yKey;
-    var wasBroken = streakWasBroken && !wasYesterday;
-    state.streak = wasYesterday ? state.streak + 1 : 1;
-    state.totalVisits += 1;
-    state.lastVisit = nowKey;
-    streakWasBroken = false;
-    saveState();
-    if (wasBroken) render('Streak broke, worth didn’t. New streak started today.');
-    else if (wasYesterday) render('Yesterday + today = still glowing. Streak extended.');
-    else if (state.totalVisits === 1) render('Day one logged. Every streak starts somewhere.');
-    else render('Logged for today. Small, consistent proof.');
+    var kind = reconcile();
+    if (kind === 'same') render('Already counted today — glowing streak saved for tomorrow too.');
+    else render(messageFor(kind));
   });
 })();
 </script>
