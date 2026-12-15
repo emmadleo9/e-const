@@ -6,29 +6,30 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="e-const — a quiet corner for encouragement.">
 <title>e-const</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%23ffb6d9'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%233b82f6'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0a0a0c;
-  --panel:#111014;
-  --panel-2:#16131a;
+  --bg:#05070d;
+  --panel:#0b1220;
+  --panel-2:#0b1220;
+  --blue:#3b82f6;
+  --blue-light:#7dd3fc;
+  --blue-soft:#dbeafe;
   --pink:#ffb6d9;
-  --pink-hot:#ff8fc0;
-  --pink-soft:#ffe3f0;
-  --text:#fff5fa;
-  --muted:#c9a9bb;
-  --glow:0 0 22px rgba(255,182,217,.45),0 0 60px rgba(255,182,217,.16);
+  --text:#eaf4ff;
+  --muted:#8ea6c3;
+  --glow:0 0 22px rgba(59,130,246,.45),0 0 60px rgba(125,211,252,.18);
   --radius:18px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
   background:
-    radial-gradient(700px 420px at 15% -5%,rgba(255,182,217,.13),transparent 60%),
-    radial-gradient(700px 420px at 90% 30%,rgba(255,143,192,.09),transparent 60%),
+    radial-gradient(700px 420px at 15% -5%,rgba(59,130,246,.13),transparent 60%),
+    radial-gradient(700px 420px at 90% 30%,rgba(125,211,252,.09),transparent 60%),
     var(--bg);
   color:var(--text);
   font-family:'JetBrains Mono',ui-monospace,monospace;
@@ -37,9 +38,9 @@ body{
   min-height:100vh;
   overflow-x:hidden;
 }
-::selection{background:var(--pink);color:#0a0a0c}
+::selection{background:var(--blue-light);color:#05070d}
 [hidden]{display:none !important}
-:focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:2px solid var(--blue-light);outline-offset:3px;border-radius:6px}
 h1,h2,h3,.cursive{
   font-family:'Dancing Script',cursive;
   color:var(--pink);
@@ -51,7 +52,7 @@ h1,h2,h3,.cursive{
 section{padding:64px 0 8px;scroll-margin-top:24px}
 .section-title{font-size:clamp(2.1rem,7vw,3.1rem);text-align:center}
 .section-sub{text-align:center;color:var(--muted);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;margin-top:8px}
-.eyebrow{text-align:center;color:var(--pink-hot);font-size:.72rem;letter-spacing:.32em;text-transform:uppercase}
+.eyebrow{text-align:center;color:var(--blue-light);font-size:.72rem;letter-spacing:.32em;text-transform:uppercase}
 
 nav{
   display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
@@ -59,43 +60,42 @@ nav{
 }
 nav a{
   color:var(--muted);text-decoration:none;font-size:.78rem;letter-spacing:.08em;
-  border:1px solid rgba(255,182,217,.28);border-radius:999px;padding:7px 14px;
+  border:1px solid rgba(59,130,246,.28);border-radius:999px;padding:7px 14px;
   transition:color .25s,border-color .25s,box-shadow .25s;
 }
-nav a:hover{color:var(--pink);border-color:var(--pink);box-shadow:var(--glow)}
+nav a:hover{color:var(--blue-light);border-color:var(--blue);box-shadow:var(--glow)}
 
 .hero{text-align:center;padding-top:56px}
 .hero h1{font-size:clamp(3.4rem,14vw,6.2rem);margin-top:10px}
-.hero .subtitle{font-size:clamp(1rem,4.4vw,1.35rem);color:var(--pink-soft);margin-top:14px}
+.hero .subtitle{font-size:clamp(1rem,4.4vw,1.35rem);color:var(--pink);text-shadow:0 0 14px rgba(255,182,217,.35);margin-top:14px}
 .hero .subtitle .pink{color:var(--pink);text-shadow:0 0 14px rgba(255,182,217,.6)}
 .days-card{
   margin:38px auto 0;max-width:420px;
   background:linear-gradient(160deg,var(--panel-2),var(--panel));
-  border:1px solid rgba(255,182,217,.45);border-radius:var(--radius);
+  border:1px solid rgba(59,130,246,.45);border-radius:var(--radius);
   padding:24px 20px 20px;box-shadow:var(--glow);
 }
-.days-card .big{font-family:'Dancing Script',cursive;font-size:3.4rem;color:var(--pink);line-height:1;text-shadow:0 0 20px rgba(255,182,217,.6)}
-.days-card .label{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:8px}
-.days-card .since{font-size:.8rem;color:var(--pink-soft);margin-top:8px}
+.days-card .big{font-family:'Dancing Script',cursive;font-size:3.4rem;color:var(--blue-light);line-height:1;text-shadow:0 0 20px rgba(59,130,246,.6)}
+.days-card .counting-line{font-family:'Dancing Script',cursive;font-size:1.55rem;color:var(--pink);line-height:1.25;text-shadow:0 0 16px rgba(255,182,217,.55);margin-top:8px}
 .hero .scroll-hint{margin-top:36px;color:var(--muted);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;animation:bob 2.2s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
 
-.btn-pink{
+.btn-blue{
   display:inline-block;cursor:pointer;border:none;
-  background:linear-gradient(135deg,var(--pink),var(--pink-hot));
-  color:#0a0a0c;font-family:'JetBrains Mono',monospace;font-weight:700;
+  background:linear-gradient(135deg,var(--blue-light),var(--blue));
+  color:#05070d;font-family:'JetBrains Mono',monospace;font-weight:700;
   font-size:1rem;border-radius:999px;padding:18px 34px;
-  box-shadow:0 0 26px rgba(255,182,217,.5),0 0 70px rgba(255,182,217,.22);
+  box-shadow:0 0 26px rgba(59,130,246,.5),0 0 70px rgba(59,130,246,.22);
   transition:transform .2s,box-shadow .2s;
   max-width:100%;
 }
-.btn-pink:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 0 34px rgba(255,182,217,.75),0 0 90px rgba(255,182,217,.3)}
-.btn-pink:active{transform:scale(.98)}
+.btn-blue:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 0 34px rgba(59,130,246,.75),0 0 90px rgba(59,130,246,.3)}
+.btn-blue:active{transform:scale(.98)}
 .bad-day-zone{text-align:center}
 .bad-day-panel{
   margin:34px auto 0;max-width:560px;text-align:center;
   background:linear-gradient(165deg,var(--panel-2),var(--panel));
-  border:1px solid rgba(255,182,217,.5);border-radius:var(--radius);
+  border:1px solid rgba(59,130,246,.5);border-radius:var(--radius);
   padding:36px 24px 30px;box-shadow:var(--glow);
   animation:rise .5s ease both;
 }
@@ -103,36 +103,36 @@ nav a:hover{color:var(--pink);border-color:var(--pink);box-shadow:var(--glow)}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 .breathe-circle{
   width:128px;height:128px;border-radius:50%;margin:6px auto 20px;
-  background:radial-gradient(circle at 35% 35%,#ffd9ec,var(--pink) 55%,var(--pink-hot));
-  box-shadow:0 0 34px rgba(255,182,217,.65),0 0 90px rgba(255,182,217,.3);
+  background:radial-gradient(circle at 35% 35%,#dbeafe,var(--blue-light) 55%,var(--blue));
+  box-shadow:0 0 34px rgba(59,130,246,.65),0 0 90px rgba(59,130,246,.3);
   animation:breathe 8s ease-in-out infinite;
 }
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
-.breathe-label{font-family:'Dancing Script',cursive;font-size:1.7rem;color:var(--pink);min-height:1.4em;margin-bottom:20px}
+.breathe-label{font-family:'Dancing Script',cursive;font-size:1.7rem;color:var(--blue-light);min-height:1.4em;margin-bottom:20px}
 .reminders{list-style:none;text-align:left;max-width:440px;margin:0 auto;display:grid;gap:12px}
 .reminders li{
-  border-left:3px solid var(--pink);padding:6px 0 6px 16px;
-  color:var(--pink-soft);font-size:.95rem;background:rgba(255,182,217,.05);border-radius:0 10px 10px 0;
+  border-left:3px solid var(--blue);padding:6px 0 6px 16px;
+  color:var(--blue-soft);font-size:.95rem;background:rgba(59,130,246,.05);border-radius:0 10px 10px 0;
 }
 
 .terminal{
-  margin-top:34px;background:#050506;border:2px solid var(--pink);border-radius:14px;
-  box-shadow:var(--glow),inset 0 0 34px rgba(255,182,217,.06);
+  margin-top:34px;background:#04060c;border:2px solid var(--blue);border-radius:14px;
+  box-shadow:var(--glow),inset 0 0 34px rgba(59,130,246,.06);
   overflow:hidden;cursor:pointer;text-align:left;
 }
 .terminal-bar{
   display:flex;align-items:center;gap:8px;
-  background:#141017;border-bottom:1px solid rgba(255,182,217,.4);
-  padding:11px 16px;font-size:.78rem;color:var(--pink-soft);
+  background:#0b1220;border-bottom:1px solid rgba(59,130,246,.4);
+  padding:11px 16px;font-size:.78rem;color:var(--blue-soft);
 }
 .dot{width:11px;height:11px;border-radius:50%;flex:none}
-.dot.a{background:var(--pink);box-shadow:0 0 8px rgba(255,182,217,.8)}
-.dot.b{background:var(--pink-hot)}
+.dot.a{background:var(--blue-light);box-shadow:0 0 8px rgba(59,130,246,.8)}
+.dot.b{background:var(--blue-light)}
 .dot.c{background:#4a3f4a}
 .terminal-bar .path{margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .terminal-body{padding:26px 22px 30px;min-height:215px}
-.terminal-command{color:var(--pink);font-size:.88rem;margin-bottom:18px}
-.terminal-command .prompt{color:var(--pink-hot);font-weight:700}
+.terminal-command{color:var(--blue-light);font-size:.88rem;margin-bottom:18px}
+.terminal-command .prompt{color:var(--blue-light);font-weight:700}
 .quote-text{
   font-family:'Dancing Script',cursive;font-weight:600;
   font-size:clamp(1.65rem,6vw,2.4rem);line-height:1.35;color:var(--pink);
@@ -146,28 +146,28 @@ nav a:hover{color:var(--pink);border-color:var(--pink);box-shadow:var(--glow)}
 .grid{display:grid;gap:18px;margin-top:34px}
 .card{
   background:linear-gradient(165deg,var(--panel-2),var(--panel));
-  border:1px solid rgba(255,182,217,.4);border-radius:var(--radius);
-  padding:24px 22px;box-shadow:0 0 18px rgba(255,182,217,.12);
+  border:1px solid rgba(59,130,246,.4);border-radius:var(--radius);
+  padding:24px 22px;box-shadow:0 0 18px rgba(59,130,246,.12);
 }
 .card h3{font-size:1.9rem;margin-bottom:16px}
-.cassette{position:relative;border-color:rgba(255,182,217,.65);box-shadow:var(--glow);overflow:hidden}
+.cassette{position:relative;border-color:rgba(59,130,246,.65);box-shadow:var(--glow);overflow:hidden}
 .cassette::before,.cassette::after{
   content:"";position:absolute;width:9px;height:9px;border-radius:50%;
-  background:#0a0a0c;border:1px solid rgba(255,182,217,.7);top:10px;
+  background:#05070d;border:1px solid rgba(59,130,246,.7);top:10px;
 }
 .cassette::before{left:10px}
 .cassette::after{right:10px}
 .tape-window{
-  border:1px solid rgba(255,182,217,.55);border-radius:12px;
-  background:rgba(255,182,217,.05);
+  border:1px solid rgba(59,130,246,.55);border-radius:12px;
+  background:rgba(59,130,246,.05);
   display:flex;justify-content:space-between;align-items:center;
   padding:14px 26px;margin-bottom:20px;
 }
 .reel{
   width:52px;height:52px;border-radius:50%;flex:none;
-  border:2px solid var(--pink);
-  background:repeating-conic-gradient(var(--pink) 0deg 18deg,transparent 18deg 60deg);
-  box-shadow:inset 0 0 0 7px #0a0a0c,0 0 12px rgba(255,182,217,.45);
+  border:2px solid var(--blue);
+  background:repeating-conic-gradient(var(--blue) 0deg 18deg,transparent 18deg 60deg);
+  box-shadow:inset 0 0 0 7px #05070d,0 0 12px rgba(59,130,246,.45);
   animation:spin 7s linear infinite;
 }
 .reel.right{animation-duration:4.5s}
@@ -176,63 +176,63 @@ ol.tracks,ul.artists{list-style:none;display:grid;gap:6px}
 ol.tracks{counter-reset:track}
 ol.tracks li{
   counter-increment:track;display:flex;align-items:baseline;gap:14px;
-  padding:10px 6px;border-bottom:1px dashed rgba(255,182,217,.25);
+  padding:10px 6px;border-bottom:1px dashed rgba(59,130,246,.25);
 }
 ol.tracks li:last-child{border-bottom:none}
 ol.tracks li::before{
   content:counter(track,decimal-leading-zero);
-  color:var(--pink-hot);font-weight:700;font-size:.85rem;flex:none;
+  color:var(--blue-light);font-weight:700;font-size:.85rem;flex:none;
 }
 .track-name{color:var(--text);font-size:.98rem}
 .track-artist{color:var(--muted);font-size:.8rem}
-ul.artists li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 6px;border-bottom:1px dashed rgba(255,182,217,.25)}
+ul.artists li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 6px;border-bottom:1px dashed rgba(59,130,246,.25)}
 ul.artists li:last-child{border-bottom:none}
 .artist-name{color:var(--text)}
-.plays{color:var(--pink);font-weight:700;white-space:nowrap;font-size:.9rem}
+.plays{color:var(--blue-light);font-weight:700;white-space:nowrap;font-size:.9rem}
 .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin-top:4px}
-.stat-num{font-family:'Dancing Script',cursive;font-size:clamp(1.7rem,6vw,2.4rem);color:var(--pink);line-height:1.1;text-shadow:0 0 14px rgba(255,182,217,.5)}
+.stat-num{font-family:'Dancing Script',cursive;font-size:clamp(1.7rem,6vw,2.4rem);color:var(--blue-light);line-height:1.1;text-shadow:0 0 14px rgba(59,130,246,.5)}
 .stat-label{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:4px}
-.taste-bar{height:12px;border-radius:999px;background:rgba(255,182,217,.14);border:1px solid rgba(255,182,217,.4);overflow:hidden;margin:14px 0 10px}
-.taste-fill{height:100%;width:86%;border-radius:999px;background:linear-gradient(90deg,var(--pink-hot),var(--pink));box-shadow:0 0 16px rgba(255,182,217,.7)}
-.taste-note{font-family:'Dancing Script',cursive;font-size:1.35rem;color:var(--pink);margin-top:12px;line-height:1.35}
+.taste-bar{height:12px;border-radius:999px;background:rgba(59,130,246,.14);border:1px solid rgba(59,130,246,.4);overflow:hidden;margin:14px 0 10px}
+.taste-fill{height:100%;width:86%;border-radius:999px;background:linear-gradient(90deg,var(--blue-light),var(--blue));box-shadow:0 0 16px rgba(59,130,246,.7)}
+.taste-note{font-family:'Dancing Script',cursive;font-size:1.35rem;color:var(--blue-light);margin-top:12px;line-height:1.35}
 .tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px}
 .tag{
-  font-size:.78rem;color:var(--pink);border:1px solid var(--pink);border-radius:999px;
-  padding:6px 14px;background:rgba(255,182,217,.07);transition:background .25s,color .25s;
+  font-size:.78rem;color:var(--blue-light);border:1px solid var(--blue);border-radius:999px;
+  padding:6px 14px;background:rgba(59,130,246,.07);transition:background .25s,color .25s;
 }
-.tag:hover{background:var(--pink);color:#0a0a0c}
+.tag:hover{background:var(--blue-light);color:#05070d}
 
 .streak-zone{text-align:center}
 .streak-card{
   margin:34px auto 0;max-width:560px;
   background:linear-gradient(165deg,var(--panel-2),var(--panel));
-  border:1px solid rgba(255,182,217,.5);border-radius:var(--radius);
+  border:1px solid rgba(59,130,246,.5);border-radius:var(--radius);
   padding:32px 24px;box-shadow:var(--glow);
 }
 .streak-numbers{display:flex;justify-content:center;gap:44px;margin-bottom:24px;flex-wrap:wrap}
-.streak-num{font-family:'Dancing Script',cursive;font-size:3.2rem;color:var(--pink);line-height:1;text-shadow:0 0 18px rgba(255,182,217,.6)}
+.streak-num{font-family:'Dancing Script',cursive;font-size:3.2rem;color:var(--blue-light);line-height:1;text-shadow:0 0 18px rgba(59,130,246,.6)}
 .streak-label{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:6px}
-.streak-message{color:var(--pink-soft);font-size:.92rem;min-height:1.7em;margin-top:18px}
+.streak-message{color:var(--blue-soft);font-size:.92rem;min-height:1.7em;margin-top:18px}
 .streak-last{color:var(--muted);font-size:.78rem;margin-top:6px}
 
 .gallery-grid{display:grid;gap:16px;margin-top:34px}
 .placeholder{
-  aspect-ratio:4/3;border:2px dashed rgba(255,182,217,.45);border-radius:var(--radius);
+  aspect-ratio:4/3;border:2px dashed rgba(59,130,246,.45);border-radius:var(--radius);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-  color:var(--muted);background:rgba(255,182,217,.03);text-align:center;padding:20px;
+  color:var(--muted);background:rgba(59,130,246,.03);text-align:center;padding:20px;
 }
-.placeholder .ph-title{font-family:'Dancing Script',cursive;font-size:1.6rem;color:var(--pink)}
+.placeholder .ph-title{font-family:'Dancing Script',cursive;font-size:1.6rem;color:var(--blue-light)}
 .placeholder .ph-sub{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase}
 
 footer{text-align:center;padding:80px 20px 54px}
-footer .for-e{font-family:'Dancing Script',cursive;font-size:clamp(1.8rem,6vw,2.6rem);color:var(--pink);text-shadow:0 0 18px rgba(255,182,217,.55)}
-footer .tiny{margin-top:14px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#6f5a68}
+footer .for-e{font-family:'Dancing Script',cursive;font-size:clamp(1.8rem,6vw,2.6rem);color:var(--blue-light);text-shadow:0 0 18px rgba(59,130,246,.55)}
+footer .tiny{margin-top:14px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#5b718c}
 
 html.locked,body.locked{overflow:hidden}
 body.locked{position:fixed;inset:0;width:100%}
 .gate-overlay{
   position:fixed;inset:0;z-index:9999;
-  background:radial-gradient(700px 420px at 50% 38%,rgba(255,182,217,.12),transparent 65%),#0a0a0c;
+  background:radial-gradient(700px 420px at 50% 38%,rgba(59,130,246,.12),transparent 65%),#05070d;
   display:flex;align-items:center;justify-content:center;
   padding:20px;overflow-y:auto;overscroll-behavior:contain;
   transition:opacity .6s ease,visibility .6s ease;
@@ -241,35 +241,126 @@ body.locked{position:fixed;inset:0;width:100%}
 .gate-card{
   width:100%;max-width:420px;text-align:center;
   background:linear-gradient(165deg,var(--panel-2),var(--panel));
-  border:1px solid var(--pink);border-radius:var(--radius);
+  border:1px solid var(--blue);border-radius:var(--radius);
   padding:38px 26px 28px;
-  box-shadow:var(--glow),inset 0 0 30px rgba(255,182,217,.06);
+  box-shadow:var(--glow),inset 0 0 30px rgba(59,130,246,.06);
 }
 .gate-card.shake{animation:shake .45s ease}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-12px)}40%{transform:translateX(10px)}60%{transform:translateX(-7px)}80%{transform:translateX(5px)}}
 .gate-title{font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(2.6rem,10vw,3.4rem);color:var(--pink);line-height:1.1;text-shadow:0 0 20px rgba(255,182,217,.6)}
-.gate-sub{color:var(--pink-soft);font-size:.85rem;margin-top:10px}
+.gate-sub{color:var(--blue-soft);font-size:.85rem;margin-top:10px}
 .gate-form{margin-top:26px;display:grid;gap:14px}
 .gate-field{position:relative}
 .gate-input{
   width:100%;padding:15px 58px 15px 18px;
-  background:#050506;color:var(--text);
-  border:1px solid rgba(255,182,217,.65);border-radius:999px;
+  background:#04060c;color:var(--text);
+  border:1px solid rgba(59,130,246,.65);border-radius:999px;
   font-family:'JetBrains Mono',monospace;font-size:1rem;
   transition:border-color .25s,box-shadow .25s;
 }
-.gate-input::placeholder{color:#8a6d7f}
-.gate-input:focus{outline:none;border-color:var(--pink);box-shadow:var(--glow)}
+.gate-input::placeholder{color:#64748b}
+.gate-input:focus{outline:none;border-color:var(--blue-light);box-shadow:var(--glow)}
 .gate-toggle{
   position:absolute;right:6px;top:50%;transform:translateY(-50%);
   background:transparent;border:none;cursor:pointer;
-  color:var(--pink);font-family:'JetBrains Mono',monospace;font-size:.74rem;letter-spacing:.08em;
+  color:var(--blue-light);font-family:'JetBrains Mono',monospace;font-size:.74rem;letter-spacing:.08em;
   padding:10px 12px;border-radius:999px;
 }
-.gate-toggle:hover{color:var(--pink-soft);text-shadow:0 0 10px rgba(255,182,217,.7)}
+.gate-toggle:hover{color:var(--blue-soft);text-shadow:0 0 10px rgba(59,130,246,.7)}
 .gate-btn{width:100%}
-.gate-message{color:var(--pink-hot);font-size:.9rem;min-height:1.65em;margin-top:16px}
+.gate-message{color:var(--blue-light);font-size:.9rem;min-height:1.65em;margin-top:16px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+body{padding-bottom:92px}
+.mood-menu{display:grid;gap:14px;max-width:560px;margin:34px auto 0}
+.mood-menu .btn-blue{width:100%;line-height:1.45;padding-left:22px;padding-right:22px}
+.okay-message{font-family:'Dancing Script',cursive;font-size:1.7rem;color:var(--blue-light);line-height:1.35;text-shadow:0 0 16px rgba(59,130,246,.5)}
+.games-panel{max-width:640px;text-align:left}
+.game-step{text-align:center;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--blue-light);margin-bottom:8px}
+.games-panel h3{text-align:center;font-size:2rem;margin-bottom:18px}
+.quiz-q{font-size:1.02rem;color:var(--text);text-align:center}
+.quiz-options{display:grid;gap:10px;margin-top:20px}
+.quiz-opt{
+  font-family:'JetBrains Mono',monospace;font-size:.95rem;text-align:left;cursor:pointer;
+  background:rgba(59,130,246,.08);border:1px solid var(--blue);border-radius:14px;
+  color:var(--blue-soft);padding:14px 16px;transition:background .2s,border-color .2s,opacity .2s;
+}
+.quiz-opt:hover{border-color:var(--blue-light);background:rgba(59,130,246,.16)}
+.quiz-opt.wrong{opacity:.45;text-decoration:line-through;border-color:var(--muted)}
+.quiz-opt.right{border-color:var(--blue-light);background:rgba(59,130,246,.28);color:var(--text)}
+.quiz-opt:disabled{cursor:default}
+.quiz-feedback{min-height:1.7em;text-align:center;color:var(--blue-light);font-size:.92rem;margin-top:16px}
+.shake-x{animation:shake .4s ease}
+.game-actions{display:flex;justify-content:center;margin-top:18px}
+.feed-stage{
+  position:relative;height:300px;overflow:hidden;border-radius:14px;margin-top:18px;
+  border:1px dashed rgba(59,130,246,.6);
+  background:radial-gradient(420px 220px at 50% 0%,rgba(59,130,246,.14),transparent 70%),rgba(59,130,246,.05);
+}
+.elephant{position:absolute;right:5%;bottom:8px;font-size:104px;line-height:1;z-index:1;filter:drop-shadow(0 0 18px rgba(59,130,246,.55))}
+.banana-btn{
+  position:absolute;z-index:2;font-size:46px;line-height:1;background:none;border:none;cursor:pointer;padding:8px;
+  transition:transform .55s ease-in,opacity .55s ease-in;
+}
+.banana-btn.flying{pointer-events:none}
+.feed-score{text-align:center;font-family:'Dancing Script',cursive;font-size:2.2rem;color:var(--blue-light);text-shadow:0 0 16px rgba(59,130,246,.5);margin-top:14px}
+.feed-message{text-align:center;color:var(--text);font-weight:700;min-height:1.7em;margin-top:8px}
+.bubble-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:380px;margin:22px auto 0}
+.bubble-wrap{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.bubble-reveal{
+  position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:10px;
+  font-family:'Dancing Script',cursive;font-size:clamp(1.5rem,6vw,1.9rem);color:var(--blue-light);line-height:1.2;
+  text-shadow:0 0 16px rgba(59,130,246,.55);
+  opacity:0;transform:scale(.8);transition:opacity .3s ease,transform .3s ease;
+}
+.bubble-reveal.shown{opacity:1;transform:scale(1)}
+.bubble{
+  position:relative;z-index:1;width:118px;height:118px;border-radius:50%;cursor:pointer;
+  border:2px solid var(--blue-light);color:#05070d;
+  background:radial-gradient(circle at 35% 32%,#dbeafe,var(--blue-light) 55%,var(--blue));
+  box-shadow:0 0 22px rgba(59,130,246,.5),inset 0 -8px 18px rgba(5,7,13,.18);
+  font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.88rem;padding:10px;
+  transition:transform .25s ease,opacity .25s ease;
+}
+.bubble:hover{transform:scale(1.06)}
+.bubble.popped{transform:scale(1.4);opacity:0;pointer-events:none}
+.pop-done{text-align:center;color:var(--blue-soft);min-height:1.7em;margin-top:20px}
+.playlist{list-style:none;display:grid;gap:10px}
+.track-row{
+  width:100%;display:flex;align-items:center;gap:14px;text-align:left;cursor:pointer;
+  font-family:'JetBrains Mono',monospace;
+  background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.45);border-radius:14px;
+  padding:13px 16px;color:var(--text);transition:background .2s,border-color .2s;
+}
+.track-row:hover{border-color:var(--blue-light);background:rgba(59,130,246,.14)}
+.track-row.is-current{border-color:var(--blue-light);background:rgba(59,130,246,.22);box-shadow:var(--glow)}
+.track-row .t-num{color:var(--blue-light);font-weight:700;font-size:.85rem;flex:none}
+.track-row .t-meta{min-width:0;flex:1}
+.track-row .t-name{display:block;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track-row .t-artist{display:block;font-size:.78rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track-row .t-state{flex:none;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-light);opacity:0}
+.track-row.is-current .t-state{opacity:1}
+.mini-player{
+  position:fixed;left:0;right:0;bottom:0;z-index:9980;
+  background:rgba(11,18,32,.97);border-top:1px solid var(--blue);
+  box-shadow:0 -8px 34px rgba(59,130,246,.35);
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+}
+.mp-title{min-width:0;flex:1}
+.mp-name{display:block;font-size:.86rem;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-artist{display:block;font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-btn{
+  flex:none;width:44px;height:44px;border-radius:50%;cursor:pointer;
+  border:1px solid var(--blue);background:rgba(59,130,246,.14);color:var(--blue-light);
+  font-size:1rem;display:grid;place-items:center;font-family:'JetBrains Mono',monospace;
+  transition:transform .15s,background .2s;
+}
+.mp-btn:hover{background:rgba(59,130,246,.3)}
+.mp-btn:active{transform:scale(.94)}
+.mp-btn.pulse{background:var(--blue-light);color:#05070d;animation:pulse-blue 1.1s ease-in-out infinite}
+@keyframes pulse-blue{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(125,211,252,.55)}50%{transform:scale(1.13);box-shadow:0 0 0 13px rgba(125,211,252,0)}}
+#yt-player-holder{position:fixed;left:-9999px;top:-9999px;width:2px;height:2px;overflow:hidden;opacity:0;pointer-events:none}
 
 @media (min-width:640px){
   section{padding-top:84px}
@@ -297,7 +388,7 @@ body.locked{position:fixed;inset:0;width:100%}
         <input class="gate-input" type="password" id="gate-password" name="password" placeholder="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Password" autofocus>
         <button type="button" class="gate-toggle" id="gate-toggle" aria-label="Show password" aria-pressed="false">show</button>
       </div>
-      <button type="submit" class="btn-pink gate-btn" id="gate-unlock">Unlock</button>
+      <button type="submit" class="btn-blue gate-btn" id="gate-unlock">Unlock</button>
     </form>
     <p class="gate-message" id="gate-message" role="alert" aria-live="polite"></p>
   </div>
@@ -320,8 +411,7 @@ try{if(sessionStorage.getItem('sunshine_unlocked')==='1'){document.getElementByI
   <p class="subtitle">You are <span class="pink">not nothing.</span></p>
   <div class="days-card">
     <div class="big">Day <span id="day-number">1</span></div>
-    <div class="label">and counting</div>
-    <p class="since"><span id="days-since">0</span> days since 2026-01-01</p>
+    <div class="counting-line">and counting, Sunshine</div>
   </div>
   <p class="scroll-hint">scroll, sunshine ↓</p>
 </header>
@@ -329,11 +419,15 @@ try{if(sessionStorage.getItem('sunshine_unlocked')==='1'){document.getElementByI
 <main class="wrap">
 
   <section id="bad-day" aria-labelledby="bad-day-title">
-    <p class="eyebrow">for the hard days</p>
-    <h2 class="section-title" id="bad-day-title">Bad Day Button</h2>
-    <p class="section-sub">press it · breathe · stay a while</p>
-    <div class="bad-day-zone" style="margin-top:34px">
-      <button type="button" class="btn-pink" id="bad-day-btn" aria-expanded="false" aria-controls="bad-day-panel">I feel like nothing today</button>
+    <p class="eyebrow">the honest check-in</p>
+    <h2 class="section-title" id="bad-day-title">How are you?</h2>
+    <p class="section-sub">pick the truest one · no wrong answers here</p>
+    <div class="mood-menu">
+      <button type="button" class="btn-blue" id="bad-day-btn" aria-expanded="false" aria-controls="bad-day-panel">I feel like nothing today</button>
+      <button type="button" class="btn-blue" id="mood-angry-btn" aria-expanded="false" aria-controls="games-panel">I'm having a bad day, I'm angry</button>
+      <button type="button" class="btn-blue" id="mood-okay-btn" aria-expanded="false" aria-controls="okay-panel">I'm okay, just visiting</button>
+    </div>
+    <div class="bad-day-zone">
       <div class="bad-day-panel" id="bad-day-panel" hidden>
         <div class="breathe-circle" aria-hidden="true"></div>
         <p class="breathe-label" id="breathe-label" aria-live="polite">breathe in…</p>
@@ -344,6 +438,54 @@ try{if(sessionStorage.getItem('sunshine_unlocked')==='1'){document.getElementByI
           <li>Rest counts. Tired showing-up counts double.</li>
           <li>Stay. Breathe. Tomorrow-you is glad you did.</li>
         </ul>
+      </div>
+
+      <div class="bad-day-panel games-panel" id="games-panel" hidden>
+        <div id="game-quiz">
+          <p class="game-step">Game 1 of 3 · Elephant Quiz</p>
+          <h3>Elephant Quiz</h3>
+          <div id="quiz-main">
+            <p class="quiz-q" id="quiz-question"></p>
+            <div class="quiz-options" id="quiz-options"></div>
+            <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
+          </div>
+          <div id="quiz-end" hidden>
+            <p class="quiz-q" id="quiz-end-text"></p>
+            <p class="quiz-feedback" id="quiz-tries"></p>
+            <div class="game-actions"><button type="button" class="btn-blue" id="quiz-feed-btn">Feed Elephant</button></div>
+          </div>
+        </div>
+
+        <div id="game-feed" hidden>
+          <p class="game-step">Game 2 of 3 · Feed The Elephant</p>
+          <h3>Feed The Elephant</h3>
+          <p class="quiz-q">Tap the bananas — every one flies straight to the elephant.</p>
+          <div class="feed-stage" id="feed-stage">
+            <span class="elephant" id="feed-elephant" aria-hidden="true">🐘</span>
+          </div>
+          <p class="feed-score" id="feed-score" aria-live="polite">0/11</p>
+          <p class="feed-message" id="feed-message" aria-live="polite"></p>
+          <div class="game-actions" id="feed-next-wrap" hidden><button type="button" class="btn-blue" id="feed-next-btn">Pop Bad Thoughts</button></div>
+        </div>
+
+        <div id="game-pop" hidden>
+          <p class="game-step">Game 3 of 3 · Pop Bad Thoughts</p>
+          <h3>Pop Bad Thoughts</h3>
+          <p class="quiz-q">Pop every bad thought. Look what's actually underneath.</p>
+          <div class="bubble-grid">
+            <div class="bubble-wrap"><span class="bubble-reveal" data-for="nothing">constant</span><button type="button" class="bubble" data-bubble="nothing">nothing</button></div>
+            <div class="bubble-wrap"><span class="bubble-reveal" data-for="useless">valued</span><button type="button" class="bubble" data-bubble="useless">useless</button></div>
+            <div class="bubble-wrap"><span class="bubble-reveal" data-for="tired">Sunshine</span><button type="button" class="bubble" data-bubble="tired">tired</button></div>
+            <div class="bubble-wrap"><span class="bubble-reveal" data-for="invisible">enough</span><button type="button" class="bubble" data-bubble="invisible">enough</button></div>
+          </div>
+          <p class="pop-done" id="pop-done" aria-live="polite"></p>
+          <div class="game-actions" id="pop-next-wrap" hidden><button type="button" class="btn-blue" id="pop-breathe-btn">Breathe With Me</button></div>
+        </div>
+      </div>
+
+      <div class="bad-day-panel" id="okay-panel" hidden>
+        <p class="okay-message">Okay, Sunshine. No fixing, no proving — just visiting.</p>
+        <p style="margin-top:12px;color:var(--blue-soft)">Your songs are queued below. Stay as long as you like.</p>
       </div>
     </div>
   </section>
@@ -420,6 +562,18 @@ try{if(sessionStorage.getItem('sunshine_unlocked')==='1'){document.getElementByI
         <div class="taste-bar" role="img" aria-label="Taste match with Alan Walker: 86 percent"><div class="taste-fill"></div></div>
         <p class="taste-note">86% same taste. The other 14% is why we talk.</p>
       </article>
+
+      <article class="card wide">
+        <h3>Songs that relax you, you told me yourself</h3>
+        <ol class="playlist" id="playlist">
+          <li><button type="button" class="track-row is-current" data-index="0"><span class="t-num">01</span><span class="t-meta"><span class="t-name">Mixtape #2</span><span class="t-artist">Stray Kids</span></span><span class="t-state">playing</span></button></li>
+          <li><button type="button" class="track-row" data-index="1"><span class="t-num">02</span><span class="t-meta"><span class="t-name">Hellevator</span><span class="t-artist">Stray Kids</span></span><span class="t-state">playing</span></button></li>
+          <li><button type="button" class="track-row" data-index="2"><span class="t-num">03</span><span class="t-meta"><span class="t-name">MIROH</span><span class="t-artist">Stray Kids</span></span><span class="t-state">playing</span></button></li>
+          <li><button type="button" class="track-row" data-index="3"><span class="t-num">04</span><span class="t-meta"><span class="t-name">Chk Chk Boom</span><span class="t-artist">Stray Kids</span></span><span class="t-state">playing</span></button></li>
+          <li><button type="button" class="track-row" data-index="4"><span class="t-num">05</span><span class="t-meta"><span class="t-name">Fever</span><span class="t-artist">BUCKSHOT fakemink</span></span><span class="t-state">playing</span></button></li>
+          <li><button type="button" class="track-row" data-index="5"><span class="t-num">06</span><span class="t-meta"><span class="t-name">Nothing Is Lost</span><span class="t-artist">The Weeknd</span></span><span class="t-state">playing</span></button></li>
+        </ol>
+      </article>
     </div>
   </section>
 
@@ -433,7 +587,7 @@ try{if(sessionStorage.getItem('sunshine_unlocked')==='1'){document.getElementByI
           <div><div class="streak-num" id="streak-count">0</div><div class="streak-label">day streak</div></div>
           <div><div class="streak-num" id="total-count">0</div><div class="streak-label">total visits</div></div>
         </div>
-        <button type="button" class="btn-pink" id="streak-btn">I opened this today</button>
+        <button type="button" class="btn-blue" id="streak-btn">I opened this today</button>
         <p class="streak-message" id="streak-message" aria-live="polite"></p>
         <p class="streak-last" id="streak-last"></p>
       </div>
@@ -458,6 +612,17 @@ try{if(sessionStorage.getItem('sunshine_unlocked')==='1'){document.getElementByI
   <p class="tiny">e-const · always</p>
 </footer>
 
+<div id="yt-player-holder" aria-hidden="true"><div id="yt-player"></div></div>
+<div class="mini-player" id="mini-player" aria-label="Music player">
+  <button type="button" class="mp-btn" id="mp-play" aria-label="Play or pause">▶</button>
+  <div class="mp-title">
+    <span class="mp-name" id="mp-name">Mixtape #2</span>
+    <span class="mp-artist" id="mp-artist">Stray Kids</span>
+  </div>
+  <button type="button" class="mp-btn" id="mp-next" aria-label="Next track">⏭</button>
+  <button type="button" class="mp-btn" id="mp-mute" aria-label="Mute or unmute" aria-pressed="false">🔊</button>
+</div>
+
 <script>
 'use strict';
 
@@ -469,8 +634,7 @@ function startOfDay(date){
   var PASSWORD_HASH = 'a941a4c4fd0c01cddef61b8be963bf4c1e2b0811c037ce3f1835fddf6ef6c223';
   var WRONG_MESSAGES = [
     "Nope. Only Sunshine knows.",
-    "Try what I call you.",
-    "Hint: it's you."
+    "Try what I call you."
   ];
   var overlay = document.getElementById('gate-overlay');
   var card = document.getElementById('gate-card');
@@ -479,7 +643,7 @@ function startOfDay(date){
   var toggle = document.getElementById('gate-toggle');
   var message = document.getElementById('gate-message');
   if (!overlay || !card || !form || !input || !message) return;
-  var content = Array.prototype.slice.call(document.querySelectorAll('nav, header, main, footer'));
+  var content = Array.prototype.slice.call(document.querySelectorAll('nav, header, main, footer, .mini-player'));
   var attempts = 0;
   var unlocked = false;
 
@@ -517,6 +681,7 @@ function startOfDay(date){
     message.textContent = '';
     overlay.classList.add('unlocked');
     unlockContent();
+    try { if (window.SunshinePlayer && window.SunshinePlayer.autoplayFirst) window.SunshinePlayer.autoplayFirst(); } catch (err) {}
     setTimeout(function(){ overlay.hidden = true; }, 650);
     var heroTitle = document.querySelector('.hero h1');
     if (heroTitle) {
@@ -571,20 +736,24 @@ function startOfDay(date){
   var start = new Date(2026, 0, 1);
   var diffDays = Math.floor((startOfDay(new Date()) - start) / 86400000);
   var dayNumberEl = document.getElementById('day-number');
-  var daysSinceEl = document.getElementById('days-since');
   if (dayNumberEl) dayNumberEl.textContent = String(Math.max(diffDays + 1, 1));
-  if (daysSinceEl) daysSinceEl.textContent = String(Math.max(diffDays, 0));
 })();
 
-(function badDayPanel(){
-  var btn = document.getElementById('bad-day-btn');
-  var panel = document.getElementById('bad-day-panel');
+(function moodMenu(){
+  var nothingBtn = document.getElementById('bad-day-btn');
+  var angryBtn = document.getElementById('mood-angry-btn');
+  var okayBtn = document.getElementById('mood-okay-btn');
+  var panels = {
+    breathe: document.getElementById('bad-day-panel'),
+    games: document.getElementById('games-panel'),
+    okay: document.getElementById('okay-panel')
+  };
+  var buttons = { breathe: nothingBtn, games: angryBtn, okay: okayBtn };
   var label = document.getElementById('breathe-label');
-  var breathing = false;
   var breatheTimer = null;
-  if (!btn || !panel) return;
+  var okayTimer = null;
+  if (!nothingBtn || !panels.breathe) return;
   function setBreathing(on){
-    breathing = on;
     if (breatheTimer) { clearInterval(breatheTimer); breatheTimer = null; }
     if (on && label) {
       label.textContent = 'breathe in…';
@@ -595,15 +764,217 @@ function startOfDay(date){
       }, 4000);
     }
   }
-  btn.addEventListener('click', function(){
-    var willOpen = panel.hidden;
-    panel.hidden = !willOpen;
-    panel.classList.toggle('open', willOpen);
-    btn.setAttribute('aria-expanded', String(willOpen));
-    setBreathing(willOpen);
-    if (willOpen) {
-      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  function showPanel(which){
+    Object.keys(panels).forEach(function(key){
+      var open = key === which;
+      if (panels[key]) {
+        panels[key].hidden = !open;
+        panels[key].classList.toggle('open', open);
+      }
+      if (buttons[key]) buttons[key].setAttribute('aria-expanded', String(open));
+    });
+    setBreathing(which === 'breathe');
+    if (which && panels[which]) {
+      panels[which].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
+  }
+  function togglePanel(which){
+    if (panels[which] && !panels[which].hidden) showPanel(null);
+    else showPanel(which);
+  }
+  nothingBtn.addEventListener('click', function(){ togglePanel('breathe'); });
+  if (angryBtn) angryBtn.addEventListener('click', function(){ togglePanel('games'); });
+  if (okayBtn) okayBtn.addEventListener('click', function(){
+    showPanel('okay');
+    if (okayTimer) clearTimeout(okayTimer);
+    okayTimer = setTimeout(function(){
+      var music = document.getElementById('music');
+      if (music) music.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 1300);
+  });
+})();
+
+(function badDayGames(){
+  var QUIZ = [
+    { q: 'The banana in your hand feels suspiciously shiny and squeaky. It is made of…',
+      options: [
+        { t: 'A real banana', ok: false },
+        { t: 'A plastic banana', ok: true },
+        { t: 'Banana-flavoured air', ok: false },
+        { t: 'Pure moonlight', ok: false }
+      ] },
+    { q: 'And the elephant you have been feeding all these bananas to is…',
+      options: [
+        { t: 'A very real elephant', ok: false },
+        { t: 'A plastic elephant', ok: true },
+        { t: 'A screensaver elephant', ok: false },
+        { t: 'An elephant still loading', ok: false }
+      ] },
+    { q: 'Those bananas are reaching the elephant from inside…',
+      options: [
+        { t: 'In a bowl', ok: false },
+        { t: 'On the counter', ok: false },
+        { t: 'Inside the TV', ok: true },
+        { t: 'In banana orbit', ok: false }
+      ] },
+    { q: 'And the TV is…',
+      options: [
+        { t: 'On, playing a nature documentary', ok: false },
+        { t: 'Off. Very off.', ok: true },
+        { t: 'Asleep', ok: false },
+        { t: 'Also made of plastic', ok: false }
+      ] }
+  ];
+  var TEASES = [
+    'Nope — plastic banana energy. The elephant saw that. Try again.',
+    'Wrong, detective. The plastic elephant filed a complaint. Again.',
+    'Teasing you because we love you: not that one. Again.',
+    'The plastic elephant remains deeply unimpressed. One more try.'
+  ];
+  var questionEl = document.getElementById('quiz-question');
+  var optionsEl = document.getElementById('quiz-options');
+  var feedbackEl = document.getElementById('quiz-feedback');
+  var quizMain = document.getElementById('quiz-main');
+  var quizEnd = document.getElementById('quiz-end');
+  var endTextEl = document.getElementById('quiz-end-text');
+  var triesEl = document.getElementById('quiz-tries');
+  var quizFeedBtn = document.getElementById('quiz-feed-btn');
+  var stageEl = document.getElementById('feed-stage');
+  var elephantEl = document.getElementById('feed-elephant');
+  var scoreEl = document.getElementById('feed-score');
+  var feedMessageEl = document.getElementById('feed-message');
+  var feedNextWrap = document.getElementById('feed-next-wrap');
+  var feedNextBtn = document.getElementById('feed-next-btn');
+  var popDoneEl = document.getElementById('pop-done');
+  var popNextWrap = document.getElementById('pop-next-wrap');
+  var popBreatheBtn = document.getElementById('pop-breathe-btn');
+  if (!questionEl || !optionsEl || !stageEl) return;
+
+  var quizIndex = 0;
+  var totalTries = 0;
+  var wrongTries = 0;
+  var FEED_GOAL = 11;
+  var feedScore = 0;
+  var poppedCount = 0;
+
+  function showGame(name){
+    ['quiz', 'feed', 'pop'].forEach(function(key){
+      var el = document.getElementById('game-' + key);
+      if (el) el.hidden = key !== name;
+    });
+  }
+  function renderQuestion(){
+    var item = QUIZ[quizIndex];
+    questionEl.textContent = 'Question ' + (quizIndex + 1) + ' of 4: ' + item.q;
+    feedbackEl.textContent = '';
+    optionsEl.innerHTML = '';
+    item.options.forEach(function(opt){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'quiz-opt';
+      b.textContent = opt.t;
+      b.addEventListener('click', function(){ answer(b, opt.ok); });
+      optionsEl.appendChild(b);
+    });
+  }
+  function answer(btn, ok){
+    totalTries++;
+    if (ok) {
+      btn.classList.add('right');
+      Array.prototype.forEach.call(optionsEl.children, function(child){ child.disabled = true; });
+      feedbackEl.textContent = 'Correct, detective.';
+      setTimeout(advance, 750);
+    } else {
+      wrongTries++;
+      btn.classList.add('wrong');
+      btn.disabled = true;
+      btn.classList.remove('shake-x');
+      void btn.offsetWidth;
+      btn.classList.add('shake-x');
+      feedbackEl.textContent = TEASES[(wrongTries - 1) % TEASES.length];
+    }
+  }
+  function advance(){
+    quizIndex++;
+    if (quizIndex < QUIZ.length) {
+      renderQuestion();
+    } else {
+      quizMain.hidden = true;
+      quizEnd.hidden = false;
+      endTextEl.textContent = 'Case closed: plastic banana, plastic elephant, bananas inside the TV — and the TV was off the whole time. Flawless detective work, Sunshine. One thing remains: the elephant is still hungry.';
+      triesEl.textContent = '4/4 correct · ' + totalTries + ' total tries · ' + wrongTries + ' wrong guesses';
+    }
+  }
+  function updateScore(){
+    if (scoreEl) scoreEl.textContent = feedScore + '/' + FEED_GOAL;
+  }
+  function spawnBanana(){
+    if (feedScore >= FEED_GOAL) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'banana-btn';
+    b.textContent = '🍌';
+    b.setAttribute('aria-label', 'Banana — tap to feed the elephant');
+    b.style.left = (4 + Math.random() * 60) + '%';
+    b.style.top = (5 + Math.random() * 46) + '%';
+    b.addEventListener('click', function(){ feedBanana(b); });
+    stageEl.appendChild(b);
+  }
+  function feedBanana(b){
+    if (b.classList.contains('flying')) return;
+    b.classList.add('flying');
+    var bRect = b.getBoundingClientRect();
+    var eRect = elephantEl.getBoundingClientRect();
+    var dx = (eRect.left + eRect.width * 0.16) - (bRect.left + bRect.width / 2);
+    var dy = (eRect.top + eRect.height * 0.44) - (bRect.top + bRect.height / 2);
+    b.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(.25) rotate(24deg)';
+    b.style.opacity = '0.15';
+    setTimeout(function(){
+      b.remove();
+      feedScore++;
+      updateScore();
+      if (feedScore >= FEED_GOAL) {
+        if (feedMessageEl) feedMessageEl.textContent = '11/11. No plastic. No TV. TV is ON.';
+        if (feedNextWrap) feedNextWrap.hidden = false;
+      } else {
+        spawnBanana();
+      }
+    }, 560);
+  }
+  function startFeed(){
+    feedScore = 0;
+    updateScore();
+    if (feedMessageEl) feedMessageEl.textContent = '';
+    if (feedNextWrap) feedNextWrap.hidden = true;
+    Array.prototype.forEach.call(stageEl.querySelectorAll('.banana-btn'), function(b){ b.remove(); });
+    spawnBanana();
+  }
+
+  renderQuestion();
+  updateScore();
+
+  if (quizFeedBtn) quizFeedBtn.addEventListener('click', function(){
+    showGame('feed');
+    startFeed();
+  });
+  if (feedNextBtn) feedNextBtn.addEventListener('click', function(){ showGame('pop'); });
+  if (popBreatheBtn) popBreatheBtn.addEventListener('click', function(){
+    var nothingBtn = document.getElementById('bad-day-btn');
+    if (nothingBtn) nothingBtn.click();
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.bubble'), function(bubble){
+    bubble.addEventListener('click', function(){
+      if (bubble.classList.contains('popped')) return;
+      bubble.classList.add('popped');
+      var reveal = document.querySelector('.bubble-reveal[data-for="' + bubble.getAttribute('data-bubble') + '"]');
+      if (reveal) reveal.classList.add('shown');
+      poppedCount++;
+      if (poppedCount >= 4) {
+        if (popDoneEl) popDoneEl.textContent = 'All popped. Constant. Valued. Sunshine. Enough. Every bad thought was hiding the truth.';
+        if (popNextWrap) popNextWrap.hidden = false;
+      }
+    });
   });
 })();
 
@@ -670,6 +1041,183 @@ var quotes = [
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nextQuote(); }
   });
   typeQuote();
+})();
+
+(function musicPlayer(){
+  var TRACKS = [
+    { id: 'tI4NcxG917Y', name: 'Mixtape #2', artist: 'Stray Kids' },
+    { id: 'AdfIfFGCqgo', name: 'Hellevator', artist: 'Stray Kids' },
+    { id: 'Dab4EENTW5I', name: 'MIROH', artist: 'Stray Kids' },
+    { id: '0P0aQreFs8w', name: 'Chk Chk Boom', artist: 'Stray Kids' },
+    { id: 'FDzYuXpyUTI', name: 'Fever', artist: 'BUCKSHOT fakemink' },
+    { id: '8f3HbKyaEtk', name: 'Nothing Is Lost', artist: 'The Weeknd' }
+  ];
+  var playBtn = document.getElementById('mp-play');
+  var nextBtn = document.getElementById('mp-next');
+  var muteBtn = document.getElementById('mp-mute');
+  var nameEl = document.getElementById('mp-name');
+  var artistEl = document.getElementById('mp-artist');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.track-row'));
+  if (!playBtn || !nameEl) return;
+  var player = null;
+  var ready = false;
+  var pendingAutoplay = false;
+  var intentionalPause = false;
+  var isMuted = false;
+  var index = 0;
+  var watchTimer = null;
+
+  function renderTrack(){
+    nameEl.textContent = TRACKS[index].name;
+    if (artistEl) artistEl.textContent = TRACKS[index].artist;
+    rows.forEach(function(row){
+      row.classList.toggle('is-current', Number(row.getAttribute('data-index')) === index);
+    });
+  }
+  function setPlayIcon(playing){
+    playBtn.textContent = playing ? '❚❚' : '▶';
+  }
+  function setPulse(on){
+    playBtn.classList.toggle('pulse', on);
+  }
+  function syncMute(){
+    if (!muteBtn) return;
+    muteBtn.textContent = isMuted ? '🔇' : '🔊';
+    muteBtn.setAttribute('aria-pressed', String(isMuted));
+  }
+  function checkPlayingSoon(){
+    if (watchTimer) clearTimeout(watchTimer);
+    watchTimer = setTimeout(function(){
+      if (!ready || !player) return;
+      var state = -1;
+      try { state = player.getPlayerState(); } catch (err) { return; }
+      if (state === 1 || state === 3) {
+        setPulse(false);
+        setPlayIcon(true);
+      } else if (!intentionalPause) {
+        setPulse(true);
+        setPlayIcon(false);
+      }
+    }, 1400);
+  }
+  function playCurrent(){
+    if (!ready || !player) {
+      pendingAutoplay = true;
+      setPulse(true);
+      return;
+    }
+    intentionalPause = false;
+    pendingAutoplay = false;
+    try { player.playVideo(); } catch (err) {}
+    checkPlayingSoon();
+  }
+  function loadAndPlay(i){
+    index = ((i % TRACKS.length) + TRACKS.length) % TRACKS.length;
+    renderTrack();
+    intentionalPause = false;
+    if (ready && player) {
+      try { player.loadVideoById({ videoId: TRACKS[index].id }); } catch (err) {}
+    }
+    playCurrent();
+  }
+  function autoplayFirst(){
+    if (ready && player) loadAndPlay(0);
+    else {
+      pendingAutoplay = true;
+      setPulse(true);
+    }
+  }
+
+  rows.forEach(function(row){
+    row.addEventListener('click', function(){
+      loadAndPlay(Number(row.getAttribute('data-index')) || 0);
+    });
+  });
+  playBtn.addEventListener('click', function(){
+    if (!ready || !player) {
+      pendingAutoplay = true;
+      setPulse(true);
+      return;
+    }
+    var state = -1;
+    try { state = player.getPlayerState(); } catch (err) {}
+    if (state === 1 || state === 3) {
+      intentionalPause = true;
+      try { player.pauseVideo(); } catch (err) {}
+      setPlayIcon(false);
+      setPulse(false);
+    } else {
+      intentionalPause = false;
+      try { player.playVideo(); } catch (err) {}
+      checkPlayingSoon();
+    }
+  });
+  if (nextBtn) nextBtn.addEventListener('click', function(){ loadAndPlay(index + 1); });
+  if (muteBtn) muteBtn.addEventListener('click', function(){
+    isMuted = !isMuted;
+    if (ready && player) {
+      try {
+        if (isMuted) player.mute();
+        else player.unMute();
+      } catch (err) {}
+    }
+    syncMute();
+  });
+
+  window.SunshinePlayer = {
+    autoplayFirst: autoplayFirst,
+    playIndex: loadAndPlay,
+    isReady: function(){ return ready; },
+    getState: function(){
+      if (!ready || !player) return -1;
+      try { return player.getPlayerState(); } catch (err) { return -1; }
+    },
+    getIndex: function(){ return index; }
+  };
+
+  window.onYouTubeIframeAPIReady = function(){
+    player = new YT.Player('yt-player', {
+      width: '2',
+      height: '2',
+      playerVars: { autoplay: 0, controls: 0, modestbranding: 1, rel: 0, playsinline: 1 },
+      events: {
+        onReady: function(){
+          ready = true;
+          renderTrack();
+          try { isMuted = player.isMuted(); } catch (err) {}
+          syncMute();
+          if (pendingAutoplay) {
+            pendingAutoplay = false;
+            intentionalPause = false;
+            try { player.playVideo(); } catch (err) {}
+            checkPlayingSoon();
+          }
+        },
+        onStateChange: function(e){
+          if (e.data === YT.PlayerState.PLAYING) {
+            setPulse(false);
+            setPlayIcon(true);
+          } else if (e.data === YT.PlayerState.PAUSED) {
+            setPlayIcon(false);
+            if (!intentionalPause) setPulse(true);
+          } else if (e.data === YT.PlayerState.BUFFERING) {
+            setPulse(false);
+          } else if (e.data === YT.PlayerState.ENDED) {
+            loadAndPlay(index + 1);
+          }
+        },
+        onError: function(){
+          setPulse(true);
+          setPlayIcon(false);
+        }
+      }
+    });
+  };
+
+  var apiScript = document.createElement('script');
+  apiScript.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(apiScript);
+  renderTrack();
 })();
 
 (function streakCounter(){
