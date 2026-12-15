@@ -215,6 +215,16 @@ ul.artists li:last-child{border-bottom:none}
 .streak-message{color:var(--blue-soft);font-size:.92rem;min-height:1.7em;margin-top:18px}
 .streak-last{color:var(--muted);font-size:.78rem;margin-top:6px}
 
+.today-card{
+  margin:34px auto 0;max-width:560px;text-align:center;
+  background:linear-gradient(165deg,var(--panel-2),var(--panel));
+  border:1px solid rgba(59,130,246,.5);border-radius:var(--radius);
+  padding:32px 24px;box-shadow:var(--glow);
+}
+.today-date{color:var(--blue-light);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase}
+.today-note{font-family:'Dancing Script',cursive;font-size:clamp(1.5rem,5.4vw,2rem);color:var(--pink);text-shadow:0 0 18px rgba(255,182,217,.55),0 0 46px rgba(255,182,217,.22);line-height:1.4;margin-top:16px}
+.today-sign{color:var(--muted);font-size:.8rem;margin-top:16px}
+
 .gallery-grid{display:grid;gap:16px;margin-top:34px}
 .placeholder{
   aspect-ratio:4/3;border:2px dashed rgba(59,130,246,.45);border-radius:var(--radius);
@@ -667,6 +677,7 @@ try{if(sessionStorage.getItem('sunshine_unlocked_v2')==='1'){document.getElement
 <nav aria-label="Sections">
   <a href="#screen-mood" id="nav-mood-link">Bad Day</a>
   <a href="#streak">Streak</a>
+  <a href="#today">Today</a>
   <a href="#letters">Letters</a>
   <a href="#comfort">Comfort</a>
   <a href="#quotes">Quotes</a>
@@ -703,6 +714,17 @@ try{if(sessionStorage.getItem('sunshine_unlocked_v2')==='1'){document.getElement
         <p class="streak-message" id="streak-message" aria-live="polite"></p>
         <p class="streak-last" id="streak-last"></p>
       </div>
+    </div>
+  </section>
+
+  <section id="today" aria-labelledby="today-title">
+    <p class="eyebrow">daily updates, as requested</p>
+    <h2 class="section-title" id="today-title">Today, from me</h2>
+    <p class="section-sub">a new note every midnight</p>
+    <div class="today-card">
+      <p class="today-date" id="today-date"></p>
+      <p class="today-note" id="today-note"></p>
+      <p class="today-sign">— from me, always</p>
     </div>
   </section>
 
@@ -1014,10 +1036,74 @@ function startOfDay(date){
   return new Date(date.getFullYear(), date.getMonth(), date.getDate());
 }
 
-try {
-  ['sunshine_data_v1', 'sunshine_player_v1', 'sunshine_achievements_v1', 'sunshine_jar_count_v1', 'sunshine_hug_count_v1', 'sunshine_mission_v1'].forEach(function(k){ localStorage.removeItem(k); });
-  sessionStorage.removeItem('sunshine_unlocked');
-} catch (err) {}
+/* ============================================================
+   SUNSHINE DATA SAFETY LAW (permanent — never remove this)
+   Her streak, badges, jar/hug counts, mission, player settings
+   and unlock live ONLY in her browser's storage. They are
+   earned, and no update may ever take them away:
+   1. NEVER call localStorage.clear() / sessionStorage.clear().
+   2. NEVER removeItem() any sunshine_* key.
+   3. NEVER rename a storage key. If a future version needs a
+      new key, migrate losslessly instead: copy/merge old -> new
+      keeping the best (largest/latest) values, and leave the old
+      key untouched forever as a backup. She never starts again.
+   4. Every write reads the existing value first (read-modify-
+      write); never overwrite saved progress with a blind default.
+   The migration below only COPIES v1 -> v2 when v2 is missing,
+   and merges keep-best when both exist. It deletes NOTHING.
+   ============================================================ */
+(function migrateSunshineData(){
+  function getLS(k){ try { return localStorage.getItem(k); } catch (err) { return null; } }
+  function setLS(k, v){ try { localStorage.setItem(k, v); } catch (err) {} }
+  function mergeData(oldRaw, newRaw){
+    try {
+      var o = JSON.parse(oldRaw), n = JSON.parse(newRaw);
+      if (!o || !n || typeof o !== 'object' || typeof n !== 'object') return newRaw;
+      var useOld = String(o.lastDate || '') > String(n.lastDate || '');
+      return JSON.stringify({
+        streak: Number(useOld ? o.streak : n.streak) || 0,
+        total: Math.max(Number(o.total) || 0, Number(n.total) || 0),
+        lastDate: (useOld ? o.lastDate : n.lastDate) || n.lastDate || o.lastDate || null
+      });
+    } catch (err) { return newRaw; }
+  }
+  function mergeBadges(oldRaw, newRaw){
+    try {
+      var o = JSON.parse(oldRaw), n = JSON.parse(newRaw);
+      if (!Array.isArray(o) || !Array.isArray(n)) return newRaw;
+      var out = n.slice();
+      o.forEach(function(id){ if (typeof id === 'string' && out.indexOf(id) < 0) out.push(id); });
+      return JSON.stringify(out);
+    } catch (err) { return newRaw; }
+  }
+  function mergeCount(oldRaw, newRaw){
+    return String(Math.max(Number(oldRaw) || 0, Number(newRaw) || 0));
+  }
+  var pairs = [
+    { from: 'sunshine_data_v1', to: 'sunshine_data_v2', merge: mergeData },
+    { from: 'sunshine_player_v1', to: 'sunshine_player_v2', merge: null },
+    { from: 'sunshine_achievements_v1', to: 'sunshine_achievements_v2', merge: mergeBadges },
+    { from: 'sunshine_jar_count_v1', to: 'sunshine_jar_count_v2', merge: mergeCount },
+    { from: 'sunshine_hug_count_v1', to: 'sunshine_hug_count_v2', merge: mergeCount },
+    { from: 'sunshine_mission_v1', to: 'sunshine_mission_v2', merge: null }
+  ];
+  pairs.forEach(function(p){
+    var oldVal = getLS(p.from);
+    if (oldVal === null) return;
+    var newVal = getLS(p.to);
+    if (newVal === null) setLS(p.to, oldVal);
+    else if (p.merge) {
+      var merged = p.merge(oldVal, newVal);
+      if (merged !== newVal) setLS(p.to, merged);
+    }
+  });
+  try {
+    if (sessionStorage.getItem('sunshine_unlocked_v2') !== '1' && sessionStorage.getItem('sunshine_unlocked') === '1') {
+      sessionStorage.setItem('sunshine_unlocked_v2', '1');
+    }
+  } catch (err) {}
+  console.log('[sunshine data] v1->v2 migration check complete. Nothing deleted.');
+})();
 
 (function passwordGate(){
   var PASSWORD_HASH = 'a941a4c4fd0c01cddef61b8be963bf4c1e2b0811c037ce3f1835fddf6ef6c223';
@@ -2490,6 +2576,44 @@ var quotes = [
     renderDone();
     try { if (window.SunshineAchievements) window.SunshineAchievements.unlock('mission'); } catch (err) {}
   });
+})();
+
+(function todaysNote(){
+  var NOTES = [
+    'You came back, Sunshine. That is the whole miracle, and you did it on an ordinary day. I am proud of the ordinary version of you too.',
+    'From me to you, today: you stopped smoking. I noticed. I never stopped noticing.',
+    'Lola says hi. Officially. She has been promoted to co-author of this page.',
+    'Your songs figured you out before I could say it out loud. Press play — Mixtape #2 still sounds like you turning the volume up on being alive.',
+    'We missed texting. We missed talking. We missed us. Some things do not expire, Sunshine. Us is one of them.',
+    'For today: black and light blue. Your colours. Wear the light blue, keep the black for nobody’s business.',
+    'You don’t have to feel everything to be everything. Feeling nothing today changes nothing about what you are to me.',
+    'Sport. Stopped smoking. Still standing. Your comeback file is getting thick, Sunshine.',
+    '3 AM version of you: I’m right here. Morning version of you: also right here. No need to choose.',
+    'Constant check: still constant. This note is the proof-of-work.',
+    'You forgave the silence and still came back. That is not nothing. That is the bravest sentence in this whole chat.',
+    'Unhinged reminder: the elephant is fed, the TV is ON, and you are, objectively, the Sunshine.',
+    'Take today in the size you can carry. Small counts. Tiny counts. Sitting here counts.',
+    'Somewhere out there your future self is grateful you opened this today. She is the one who wrote this note’s sequel.',
+    'Stray Kids on loop, Lola at your feet, Moonshine in your corner. That is not a bad chart for any day.',
+    'You are not the bad thoughts. You are the one who pops them. 11/11, every time you try.',
+    'Genshin break approved. Anime break approved. Doing nothing under a blanket: extremely approved.',
+    'Today’s update, as requested: still here. Still yours. Still counting.',
+    'Your smile photos are in the gallery for evidence. The court finds in favour of Sunshine.',
+    'If today is a nothing day: flash sequence, breathing, me. In that order. Doctor’s orders — I’m not a doctor, I’m just yours.',
+    'Day by day, note by note, song by song — we are doing “us” again. Slowly is fine. Constantly is better.'
+  ];
+  var noteEl = document.getElementById('today-note');
+  var dateEl = document.getElementById('today-date');
+  if (!noteEl) return;
+  var now = new Date();
+  var epochDays = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+  var idx = ((epochDays % NOTES.length) + NOTES.length) % NOTES.length;
+  noteEl.textContent = NOTES[idx];
+  if (dateEl) {
+    var days = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+    var months = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+    dateEl.textContent = days[now.getDay()] + ' · ' + now.getDate() + ' ' + months[now.getMonth()];
+  }
 })();
 
 (function voiceNotes(){
