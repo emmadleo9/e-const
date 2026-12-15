@@ -361,6 +361,27 @@ body{padding-bottom:92px}
 .mp-btn.pulse{background:var(--blue-light);color:#05070d;animation:pulse-blue 1.1s ease-in-out infinite}
 @keyframes pulse-blue{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(125,211,252,.55)}50%{transform:scale(1.13);box-shadow:0 0 0 13px rgba(125,211,252,0)}}
 #yt-player-holder{position:fixed;left:-9999px;top:-9999px;width:2px;height:2px;overflow:hidden;opacity:0;pointer-events:none}
+.screen{
+  min-height:100dvh;display:flex;flex-direction:column;align-items:center;
+  padding:84px 20px 132px;
+}
+.screen-inner{width:100%;max-width:680px;margin:auto 0;text-align:center}
+.screen-title{font-size:clamp(2.5rem,11vw,4rem);margin-top:12px}
+.screen-sub{color:var(--muted);font-size:.85rem;letter-spacing:.1em;margin-top:12px}
+.screen-menu{margin-top:38px}
+.mood-btn-title{display:block;font-size:1.18rem;line-height:1.25}
+.mood-btn-sub{display:block;font-size:.76rem;font-weight:400;opacity:.88;margin-top:4px}
+.mood-skip{margin-top:28px}
+.skip-link{color:var(--blue-light);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:1px dashed rgba(125,211,252,.6);padding-bottom:3px}
+.skip-link:hover{text-shadow:0 0 12px rgba(125,211,252,.7)}
+.screen .bad-day-panel{margin-top:0}
+#quote-slot-nothing{margin-top:22px;text-align:left}
+#quote-slot-nothing .terminal{margin-top:0}
+.path-actions{margin-top:28px;display:flex;justify-content:center}
+#player-slot-okay{margin-top:24px;text-align:left}
+.screen-enter{animation:screen-in .55s ease both}
+@keyframes screen-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.change-mood-zone{margin-top:22px;text-align:center}
 
 @media (min-width:640px){
   section{padding-top:84px}
@@ -397,11 +418,104 @@ body{padding-bottom:92px}
 try{if(sessionStorage.getItem('sunshine_unlocked')==='1'){document.getElementById('gate-overlay').hidden=true;document.body.classList.remove('locked');}}catch(err){}
 </script>
 
+<section id="screen-mood" class="screen" tabindex="-1" aria-labelledby="mood-title">
+  <div class="screen-inner">
+    <p class="eyebrow">e-const · a constant thing</p>
+    <h2 class="screen-title" id="mood-title">How's your day, Sunshine?</h2>
+    <p class="screen-sub">pick the truest one — every path leads home</p>
+    <div class="mood-menu screen-menu">
+      <button type="button" class="btn-blue" id="mood-nothing-btn"><span class="mood-btn-title">Nothing</span><span class="mood-btn-sub">I feel like nothing today</span></button>
+      <button type="button" class="btn-blue" id="mood-angry-btn"><span class="mood-btn-title">Bad day angry</span><span class="mood-btn-sub">I'm having a bad day, I'm angry</span></button>
+      <button type="button" class="btn-blue" id="mood-okay-btn"><span class="mood-btn-title">Okay just visiting</span><span class="mood-btn-sub">I'm okay, just visiting</span></button>
+    </div>
+    <p class="mood-skip"><a class="skip-link" href="#top" id="mood-skip-link">skip to home →</a></p>
+  </div>
+</section>
+
+<section id="screen-nothing" class="screen" tabindex="-1" hidden aria-labelledby="nothing-title">
+  <div class="screen-inner">
+    <p class="eyebrow">for the hard days</p>
+    <h2 class="screen-title" id="nothing-title" style="font-size:clamp(2.1rem,9vw,3rem)">Breathe with me</h2>
+    <div class="bad-day-panel open" id="bad-day-panel">
+      <div class="breathe-circle" aria-hidden="true"></div>
+      <p class="breathe-label" id="breathe-label" aria-live="polite">breathe in…</p>
+      <ul class="reminders">
+        <li>You are not nothing — not today, not any day.</li>
+        <li>A bad day is a day, not a verdict on you.</li>
+        <li>You were believed in before it worked. That hasn't changed.</li>
+        <li>Rest counts. Tired showing-up counts double.</li>
+        <li>Stay. Breathe. Tomorrow-you is glad you did.</li>
+      </ul>
+    </div>
+    <div id="quote-slot-nothing"></div>
+    <div class="path-actions"><button type="button" class="btn-blue" id="nothing-home-btn">Take me home</button></div>
+  </div>
+</section>
+
+<section id="screen-badday" class="screen" tabindex="-1" hidden>
+  <div class="screen-inner">
+    <div class="bad-day-panel games-panel open" id="games-panel">
+      <div id="game-quiz">
+        <p class="game-step">Game 1 of 3 · Elephant Quiz</p>
+        <h3>Elephant Quiz</h3>
+        <div id="quiz-main">
+          <p class="quiz-q" id="quiz-question"></p>
+          <div class="quiz-options" id="quiz-options"></div>
+          <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
+        </div>
+        <div id="quiz-end" hidden>
+          <p class="quiz-q" id="quiz-end-text"></p>
+          <p class="quiz-feedback" id="quiz-tries"></p>
+          <div class="game-actions"><button type="button" class="btn-blue" id="quiz-feed-btn">Feed Elephant</button></div>
+        </div>
+      </div>
+
+      <div id="game-feed" hidden>
+        <p class="game-step">Game 2 of 3 · Feed The Elephant</p>
+        <h3>Feed The Elephant</h3>
+        <p class="quiz-q">Tap the bananas — every one flies straight to the elephant.</p>
+        <div class="feed-stage" id="feed-stage">
+          <span class="elephant" id="feed-elephant" aria-hidden="true">🐘</span>
+        </div>
+        <p class="feed-score" id="feed-score" aria-live="polite">0/11</p>
+        <p class="feed-message" id="feed-message" aria-live="polite"></p>
+        <div class="game-actions" id="feed-next-wrap" hidden><button type="button" class="btn-blue" id="feed-next-btn">Pop Bad Thoughts</button></div>
+      </div>
+
+      <div id="game-pop" hidden>
+        <p class="game-step">Game 3 of 3 · Pop Bad Thoughts</p>
+        <h3>Pop Bad Thoughts</h3>
+        <p class="quiz-q">Pop every bad thought. Look what's actually underneath.</p>
+        <div class="bubble-grid">
+          <div class="bubble-wrap"><span class="bubble-reveal" data-for="nothing">constant</span><button type="button" class="bubble" data-bubble="nothing">nothing</button></div>
+          <div class="bubble-wrap"><span class="bubble-reveal" data-for="useless">valued</span><button type="button" class="bubble" data-bubble="useless">useless</button></div>
+          <div class="bubble-wrap"><span class="bubble-reveal" data-for="tired">Sunshine</span><button type="button" class="bubble" data-bubble="tired">tired</button></div>
+          <div class="bubble-wrap"><span class="bubble-reveal" data-for="invisible">enough</span><button type="button" class="bubble" data-bubble="invisible">enough</button></div>
+        </div>
+        <p class="pop-done" id="pop-done" aria-live="polite"></p>
+        <div class="game-actions" id="pop-next-wrap" hidden><button type="button" class="btn-blue" id="pop-home-btn">Take me home</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="screen-okay" class="screen" tabindex="-1" hidden>
+  <div class="screen-inner">
+    <div class="bad-day-panel open" id="okay-panel">
+      <p class="okay-message">Okay, Sunshine. No fixing, no proving — just visiting.</p>
+      <p style="margin-top:12px;color:var(--blue-soft)">Your songs are right here. Stay as long as you like.</p>
+    </div>
+    <div id="player-slot-okay"></div>
+    <div class="path-actions"><button type="button" class="btn-blue" id="okay-home-btn">Take me home</button></div>
+  </div>
+</section>
+
+<div id="screen-home" hidden>
 <nav aria-label="Sections">
-  <a href="#bad-day">Bad Day</a>
+  <a href="#screen-mood" id="nav-mood-link">Bad Day</a>
+  <a href="#streak">Streak</a>
   <a href="#quotes">Quotes</a>
   <a href="#music">Music</a>
-  <a href="#streak">Streak</a>
   <a href="#gallery">Gallery</a>
 </nav>
 
@@ -414,78 +528,24 @@ try{if(sessionStorage.getItem('sunshine_unlocked')==='1'){document.getElementByI
     <div class="counting-line">and counting, Sunshine</div>
   </div>
   <p class="scroll-hint">scroll, sunshine ↓</p>
+  <p class="change-mood-zone"><button type="button" class="btn-blue" id="change-mood-btn">Change today's mood</button></p>
 </header>
 
 <main class="wrap">
 
-  <section id="bad-day" aria-labelledby="bad-day-title">
-    <p class="eyebrow">the honest check-in</p>
-    <h2 class="section-title" id="bad-day-title">How are you?</h2>
-    <p class="section-sub">pick the truest one · no wrong answers here</p>
-    <div class="mood-menu">
-      <button type="button" class="btn-blue" id="bad-day-btn" aria-expanded="false" aria-controls="bad-day-panel">I feel like nothing today</button>
-      <button type="button" class="btn-blue" id="mood-angry-btn" aria-expanded="false" aria-controls="games-panel">I'm having a bad day, I'm angry</button>
-      <button type="button" class="btn-blue" id="mood-okay-btn" aria-expanded="false" aria-controls="okay-panel">I'm okay, just visiting</button>
-    </div>
-    <div class="bad-day-zone">
-      <div class="bad-day-panel" id="bad-day-panel" hidden>
-        <div class="breathe-circle" aria-hidden="true"></div>
-        <p class="breathe-label" id="breathe-label" aria-live="polite">breathe in…</p>
-        <ul class="reminders">
-          <li>You are not nothing — not today, not any day.</li>
-          <li>A bad day is a day, not a verdict on you.</li>
-          <li>You were believed in before it worked. That hasn't changed.</li>
-          <li>Rest counts. Tired showing-up counts double.</li>
-          <li>Stay. Breathe. Tomorrow-you is glad you did.</li>
-        </ul>
-      </div>
-
-      <div class="bad-day-panel games-panel" id="games-panel" hidden>
-        <div id="game-quiz">
-          <p class="game-step">Game 1 of 3 · Elephant Quiz</p>
-          <h3>Elephant Quiz</h3>
-          <div id="quiz-main">
-            <p class="quiz-q" id="quiz-question"></p>
-            <div class="quiz-options" id="quiz-options"></div>
-            <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
-          </div>
-          <div id="quiz-end" hidden>
-            <p class="quiz-q" id="quiz-end-text"></p>
-            <p class="quiz-feedback" id="quiz-tries"></p>
-            <div class="game-actions"><button type="button" class="btn-blue" id="quiz-feed-btn">Feed Elephant</button></div>
-          </div>
+  <section id="streak" aria-labelledby="streak-title">
+    <p class="eyebrow">come back tomorrow</p>
+    <h2 class="section-title" id="streak-title">Streak Counter</h2>
+    <p class="section-sub">one little tap a day</p>
+    <div class="streak-zone">
+      <div class="streak-card">
+        <div class="streak-numbers">
+          <div><div class="streak-num" id="streak-count">0</div><div class="streak-label">day streak</div></div>
+          <div><div class="streak-num" id="total-count">0</div><div class="streak-label">total visits</div></div>
         </div>
-
-        <div id="game-feed" hidden>
-          <p class="game-step">Game 2 of 3 · Feed The Elephant</p>
-          <h3>Feed The Elephant</h3>
-          <p class="quiz-q">Tap the bananas — every one flies straight to the elephant.</p>
-          <div class="feed-stage" id="feed-stage">
-            <span class="elephant" id="feed-elephant" aria-hidden="true">🐘</span>
-          </div>
-          <p class="feed-score" id="feed-score" aria-live="polite">0/11</p>
-          <p class="feed-message" id="feed-message" aria-live="polite"></p>
-          <div class="game-actions" id="feed-next-wrap" hidden><button type="button" class="btn-blue" id="feed-next-btn">Pop Bad Thoughts</button></div>
-        </div>
-
-        <div id="game-pop" hidden>
-          <p class="game-step">Game 3 of 3 · Pop Bad Thoughts</p>
-          <h3>Pop Bad Thoughts</h3>
-          <p class="quiz-q">Pop every bad thought. Look what's actually underneath.</p>
-          <div class="bubble-grid">
-            <div class="bubble-wrap"><span class="bubble-reveal" data-for="nothing">constant</span><button type="button" class="bubble" data-bubble="nothing">nothing</button></div>
-            <div class="bubble-wrap"><span class="bubble-reveal" data-for="useless">valued</span><button type="button" class="bubble" data-bubble="useless">useless</button></div>
-            <div class="bubble-wrap"><span class="bubble-reveal" data-for="tired">Sunshine</span><button type="button" class="bubble" data-bubble="tired">tired</button></div>
-            <div class="bubble-wrap"><span class="bubble-reveal" data-for="invisible">enough</span><button type="button" class="bubble" data-bubble="invisible">enough</button></div>
-          </div>
-          <p class="pop-done" id="pop-done" aria-live="polite"></p>
-          <div class="game-actions" id="pop-next-wrap" hidden><button type="button" class="btn-blue" id="pop-breathe-btn">Breathe With Me</button></div>
-        </div>
-      </div>
-
-      <div class="bad-day-panel" id="okay-panel" hidden>
-        <p class="okay-message">Okay, Sunshine. No fixing, no proving — just visiting.</p>
-        <p style="margin-top:12px;color:var(--blue-soft)">Your songs are queued below. Stay as long as you like.</p>
+        <button type="button" class="btn-blue" id="streak-btn">I opened this today</button>
+        <p class="streak-message" id="streak-message" aria-live="polite"></p>
+        <p class="streak-last" id="streak-last"></p>
       </div>
     </div>
   </section>
@@ -563,7 +623,7 @@ try{if(sessionStorage.getItem('sunshine_unlocked')==='1'){document.getElementByI
         <p class="taste-note">86% same taste. The other 14% is why we talk.</p>
       </article>
 
-      <article class="card wide">
+      <article class="card wide" id="relax-card">
         <h3>Songs that relax you, you told me yourself</h3>
         <ol class="playlist" id="playlist">
           <li><button type="button" class="track-row is-current" data-index="0"><span class="t-num">01</span><span class="t-meta"><span class="t-name">Mixtape #2</span><span class="t-artist">Stray Kids</span></span><span class="t-state">playing</span></button></li>
@@ -574,23 +634,6 @@ try{if(sessionStorage.getItem('sunshine_unlocked')==='1'){document.getElementByI
           <li><button type="button" class="track-row" data-index="5"><span class="t-num">06</span><span class="t-meta"><span class="t-name">Nothing Is Lost</span><span class="t-artist">The Weeknd</span></span><span class="t-state">playing</span></button></li>
         </ol>
       </article>
-    </div>
-  </section>
-
-  <section id="streak" aria-labelledby="streak-title">
-    <p class="eyebrow">come back tomorrow</p>
-    <h2 class="section-title" id="streak-title">Streak Counter</h2>
-    <p class="section-sub">one little tap a day</p>
-    <div class="streak-zone">
-      <div class="streak-card">
-        <div class="streak-numbers">
-          <div><div class="streak-num" id="streak-count">0</div><div class="streak-label">day streak</div></div>
-          <div><div class="streak-num" id="total-count">0</div><div class="streak-label">total visits</div></div>
-        </div>
-        <button type="button" class="btn-blue" id="streak-btn">I opened this today</button>
-        <p class="streak-message" id="streak-message" aria-live="polite"></p>
-        <p class="streak-last" id="streak-last"></p>
-      </div>
     </div>
   </section>
 
@@ -611,6 +654,7 @@ try{if(sessionStorage.getItem('sunshine_unlocked')==='1'){document.getElementByI
   <p class="for-e">For E. - you know which lines are yours.</p>
   <p class="tiny">e-const · always</p>
 </footer>
+</div>
 
 <div id="yt-player-holder" aria-hidden="true"><div id="yt-player"></div></div>
 <div class="mini-player" id="mini-player" aria-label="Music player">
@@ -643,7 +687,7 @@ function startOfDay(date){
   var toggle = document.getElementById('gate-toggle');
   var message = document.getElementById('gate-message');
   if (!overlay || !card || !form || !input || !message) return;
-  var content = Array.prototype.slice.call(document.querySelectorAll('nav, header, main, footer, .mini-player'));
+  var content = Array.prototype.slice.call(document.querySelectorAll('nav, header, main, footer, .mini-player, .screen, #screen-home'));
   var attempts = 0;
   var unlocked = false;
 
@@ -682,8 +726,9 @@ function startOfDay(date){
     overlay.classList.add('unlocked');
     unlockContent();
     try { if (window.SunshinePlayer && window.SunshinePlayer.autoplayFirst) window.SunshinePlayer.autoplayFirst(); } catch (err) {}
+    try { if (window.SunshineScreens && window.SunshineScreens.enterMood) window.SunshineScreens.enterMood(); } catch (err) {}
     setTimeout(function(){ overlay.hidden = true; }, 650);
-    var heroTitle = document.querySelector('.hero h1');
+    var heroTitle = document.querySelector('#mood-title');
     if (heroTitle) {
       heroTitle.setAttribute('tabindex', '-1');
       heroTitle.focus({ preventScroll: true });
@@ -739,20 +784,25 @@ function startOfDay(date){
   if (dayNumberEl) dayNumberEl.textContent = String(Math.max(diffDays + 1, 1));
 })();
 
-(function moodMenu(){
-  var nothingBtn = document.getElementById('bad-day-btn');
-  var angryBtn = document.getElementById('mood-angry-btn');
-  var okayBtn = document.getElementById('mood-okay-btn');
-  var panels = {
-    breathe: document.getElementById('bad-day-panel'),
-    games: document.getElementById('games-panel'),
-    okay: document.getElementById('okay-panel')
+(function screenManager(){
+  var screens = {
+    mood: document.getElementById('screen-mood'),
+    nothing: document.getElementById('screen-nothing'),
+    badday: document.getElementById('screen-badday'),
+    okay: document.getElementById('screen-okay'),
+    home: document.getElementById('screen-home')
   };
-  var buttons = { breathe: nothingBtn, games: angryBtn, okay: okayBtn };
+  var quoteTerminal = document.getElementById('quote-terminal');
+  var quotesSection = document.getElementById('quotes');
+  var quoteSlot = document.getElementById('quote-slot-nothing');
+  var playlistCard = document.getElementById('relax-card');
+  var playlistSlot = document.getElementById('player-slot-okay');
+  var playlistHomeParent = playlistCard ? playlistCard.parentNode : null;
   var label = document.getElementById('breathe-label');
   var breatheTimer = null;
-  var okayTimer = null;
-  if (!nothingBtn || !panels.breathe) return;
+  var current = 'mood';
+  if (!screens.mood || !screens.home) return;
+
   function setBreathing(on){
     if (breatheTimer) { clearInterval(breatheTimer); breatheTimer = null; }
     if (on && label) {
@@ -764,34 +814,102 @@ function startOfDay(date){
       }, 4000);
     }
   }
-  function showPanel(which){
-    Object.keys(panels).forEach(function(key){
-      var open = key === which;
-      if (panels[key]) {
-        panels[key].hidden = !open;
-        panels[key].classList.toggle('open', open);
-      }
-      if (buttons[key]) buttons[key].setAttribute('aria-expanded', String(open));
-    });
-    setBreathing(which === 'breathe');
-    if (which && panels[which]) {
-      panels[which].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  function moveQuoteHome(){
+    if (quoteTerminal && quotesSection && quoteTerminal.parentNode !== quotesSection) {
+      quotesSection.appendChild(quoteTerminal);
     }
   }
-  function togglePanel(which){
-    if (panels[which] && !panels[which].hidden) showPanel(null);
-    else showPanel(which);
+  function movePlaylistHome(){
+    if (playlistCard && playlistHomeParent && playlistCard.parentNode !== playlistHomeParent) {
+      playlistHomeParent.appendChild(playlistCard);
+    }
   }
-  nothingBtn.addEventListener('click', function(){ togglePanel('breathe'); });
-  if (angryBtn) angryBtn.addEventListener('click', function(){ togglePanel('games'); });
-  if (okayBtn) okayBtn.addEventListener('click', function(){
-    showPanel('okay');
-    if (okayTimer) clearTimeout(okayTimer);
-    okayTimer = setTimeout(function(){
-      var music = document.getElementById('music');
-      if (music) music.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 1300);
-  });
+  function scrollTopInstant(){
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    setTimeout(function(){ root.style.scrollBehavior = prev; }, 60);
+  }
+  function focusScreen(name){
+    var target = null;
+    if (name === 'mood') target = document.getElementById('mood-title');
+    else if (name === 'home') target = document.querySelector('.hero h1');
+    else target = screens[name];
+    if (target) {
+      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+      try { target.focus({ preventScroll: true }); } catch (err) {}
+    }
+  }
+  function showScreen(name){
+    current = name;
+    Object.keys(screens).forEach(function(key){
+      var el = screens[key];
+      if (!el) return;
+      var active = key === name;
+      el.hidden = !active;
+      if (active) {
+        el.classList.remove('screen-enter');
+        void el.offsetWidth;
+        el.classList.add('screen-enter');
+      }
+    });
+    setBreathing(name === 'nothing');
+    scrollTopInstant();
+    focusScreen(name);
+  }
+  function enterMood(){
+    moveQuoteHome();
+    movePlaylistHome();
+    showScreen('mood');
+  }
+  function enterNothing(){
+    movePlaylistHome();
+    if (quoteTerminal && quoteSlot) quoteSlot.appendChild(quoteTerminal);
+    showScreen('nothing');
+  }
+  function enterBadDay(){
+    moveQuoteHome();
+    movePlaylistHome();
+    showScreen('badday');
+  }
+  function enterOkay(){
+    moveQuoteHome();
+    if (playlistCard && playlistSlot) playlistSlot.appendChild(playlistCard);
+    showScreen('okay');
+  }
+  function goHome(){
+    moveQuoteHome();
+    movePlaylistHome();
+    showScreen('home');
+  }
+
+  window.SunshineScreens = {
+    enterMood: enterMood,
+    enterNothing: enterNothing,
+    enterBadDay: enterBadDay,
+    enterOkay: enterOkay,
+    goHome: goHome,
+    showScreen: showScreen,
+    current: function(){ return current; }
+  };
+
+  var moodNothingBtn = document.getElementById('mood-nothing-btn');
+  var moodAngryBtn = document.getElementById('mood-angry-btn');
+  var moodOkayBtn = document.getElementById('mood-okay-btn');
+  var skipLink = document.getElementById('mood-skip-link');
+  var nothingHomeBtn = document.getElementById('nothing-home-btn');
+  var okayHomeBtn = document.getElementById('okay-home-btn');
+  var changeMoodBtn = document.getElementById('change-mood-btn');
+  var navMoodLink = document.getElementById('nav-mood-link');
+  if (moodNothingBtn) moodNothingBtn.addEventListener('click', enterNothing);
+  if (moodAngryBtn) moodAngryBtn.addEventListener('click', enterBadDay);
+  if (moodOkayBtn) moodOkayBtn.addEventListener('click', enterOkay);
+  if (skipLink) skipLink.addEventListener('click', function(e){ e.preventDefault(); goHome(); });
+  if (nothingHomeBtn) nothingHomeBtn.addEventListener('click', goHome);
+  if (okayHomeBtn) okayHomeBtn.addEventListener('click', goHome);
+  if (changeMoodBtn) changeMoodBtn.addEventListener('click', enterMood);
+  if (navMoodLink) navMoodLink.addEventListener('click', function(e){ e.preventDefault(); enterMood(); });
 })();
 
 (function badDayGames(){
@@ -847,7 +965,7 @@ function startOfDay(date){
   var feedNextBtn = document.getElementById('feed-next-btn');
   var popDoneEl = document.getElementById('pop-done');
   var popNextWrap = document.getElementById('pop-next-wrap');
-  var popBreatheBtn = document.getElementById('pop-breathe-btn');
+  var popHomeBtn = document.getElementById('pop-home-btn');
   if (!questionEl || !optionsEl || !stageEl) return;
 
   var quizIndex = 0;
@@ -958,9 +1076,8 @@ function startOfDay(date){
     startFeed();
   });
   if (feedNextBtn) feedNextBtn.addEventListener('click', function(){ showGame('pop'); });
-  if (popBreatheBtn) popBreatheBtn.addEventListener('click', function(){
-    var nothingBtn = document.getElementById('bad-day-btn');
-    if (nothingBtn) nothingBtn.click();
+  if (popHomeBtn) popHomeBtn.addEventListener('click', function(){
+    if (window.SunshineScreens) window.SunshineScreens.goHome();
   });
 
   Array.prototype.forEach.call(document.querySelectorAll('.bubble'), function(bubble){
@@ -1172,7 +1289,15 @@ var quotes = [
       if (!ready || !player) return -1;
       try { return player.getPlayerState(); } catch (err) { return -1; }
     },
-    getIndex: function(){ return index; }
+    getIndex: function(){ return index; },
+    getVideoId: function(){
+      if (!ready || !player) return null;
+      try { return player.getVideoData().video_id; } catch (err) { return null; }
+    },
+    getCurrentTime: function(){
+      if (!ready || !player) return 0;
+      try { return player.getCurrentTime(); } catch (err) { return 0; }
+    }
   };
 
   window.onYouTubeIframeAPIReady = function(){
