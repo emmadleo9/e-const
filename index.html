@@ -1526,12 +1526,12 @@ var quotes = [
 
 (function musicPlayer(){
   var TRACKS = [
-    { src: 'assets/music/01-mixtape2.m4a', name: 'Mixtape #2', artist: 'Stray Kids' },
-    { src: 'assets/music/02-hellevator.m4a', name: 'Hellevator', artist: 'Stray Kids' },
-    { src: 'assets/music/03-miroh.m4a', name: 'MIROH', artist: 'Stray Kids' },
-    { src: 'assets/music/04-chk-chk-boom.m4a', name: 'Chk Chk Boom', artist: 'Stray Kids' },
-    { src: 'assets/music/05-fever.m4a', name: 'Fever', artist: 'BUCKSHOT fakemink' },
-    { src: 'assets/music/06-nothing-is-lost.m4a', name: 'Nothing Is Lost', artist: 'The Weeknd' }
+    { title: "Mixtape #2", artist: "Stray Kids", src: "assets/music/Stray%20Kids%20Mixtape%232%20Video%20-%20Stray%20Kids%20(192k).mp3" },
+    { title: "Hellevator", artist: "Stray Kids", src: "assets/music/Stray%20Kids%20Hellevator%20M_V.mp3" },
+    { title: "MIROH", artist: "Stray Kids", src: "assets/music/Stray%20Kids%20MIROH%20M_V.mp3" },
+    { title: "Chk Chk Boom", artist: "Stray Kids", src: "assets/music/Stray%20Kids%20Chk%20Chk%20Boom%20Performance%20Video.mp3" },
+    { title: "Fever", artist: "BUCKSHOT, fakemink", src: "assets/music/BUCKSHOT%20%26%20FAKEMINK%20-%20FEVER.mp3" },
+    { title: "Nothing Is Lost", artist: "The Weeknd", src: "assets/music/The%20Weeknd%20-%20Nothing%20Is%20Lost%20(You%20Give%20Me%20Strength)%20(Official%20Lyric%20Video).mp3" }
   ];
   var SETTINGS_KEY = 'sunshine_player_v1';
   var audio = document.getElementById('sunshine-audio');
@@ -1606,7 +1606,7 @@ var quotes = [
     shuffleBtn.setAttribute('aria-pressed', String(shuffle));
   }
   function renderTrack(){
-    nameEl.textContent = TRACKS[index].name;
+    nameEl.textContent = TRACKS[index].title;
     if (artistEl) artistEl.textContent = TRACKS[index].artist;
     renderRows();
     syncShuffle();
