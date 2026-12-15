@@ -228,6 +228,49 @@ footer{text-align:center;padding:80px 20px 54px}
 footer .for-e{font-family:'Dancing Script',cursive;font-size:clamp(1.8rem,6vw,2.6rem);color:var(--pink);text-shadow:0 0 18px rgba(255,182,217,.55)}
 footer .tiny{margin-top:14px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#6f5a68}
 
+html.locked,body.locked{overflow:hidden}
+body.locked{position:fixed;inset:0;width:100%}
+.gate-overlay{
+  position:fixed;inset:0;z-index:9999;
+  background:radial-gradient(700px 420px at 50% 38%,rgba(255,182,217,.12),transparent 65%),#0a0a0c;
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;overflow-y:auto;overscroll-behavior:contain;
+  transition:opacity .6s ease,visibility .6s ease;
+}
+.gate-overlay.unlocked{opacity:0;visibility:hidden;pointer-events:none}
+.gate-card{
+  width:100%;max-width:420px;text-align:center;
+  background:linear-gradient(165deg,var(--panel-2),var(--panel));
+  border:1px solid var(--pink);border-radius:var(--radius);
+  padding:38px 26px 28px;
+  box-shadow:var(--glow),inset 0 0 30px rgba(255,182,217,.06);
+}
+.gate-card.shake{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-12px)}40%{transform:translateX(10px)}60%{transform:translateX(-7px)}80%{transform:translateX(5px)}}
+.gate-title{font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(2.6rem,10vw,3.4rem);color:var(--pink);line-height:1.1;text-shadow:0 0 20px rgba(255,182,217,.6)}
+.gate-sub{color:var(--pink-soft);font-size:.85rem;margin-top:10px}
+.gate-form{margin-top:26px;display:grid;gap:14px}
+.gate-field{position:relative}
+.gate-input{
+  width:100%;padding:15px 58px 15px 18px;
+  background:#050506;color:var(--text);
+  border:1px solid rgba(255,182,217,.65);border-radius:999px;
+  font-family:'JetBrains Mono',monospace;font-size:1rem;
+  transition:border-color .25s,box-shadow .25s;
+}
+.gate-input::placeholder{color:#8a6d7f}
+.gate-input:focus{outline:none;border-color:var(--pink);box-shadow:var(--glow)}
+.gate-toggle{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  background:transparent;border:none;cursor:pointer;
+  color:var(--pink);font-family:'JetBrains Mono',monospace;font-size:.74rem;letter-spacing:.08em;
+  padding:10px 12px;border-radius:999px;
+}
+.gate-toggle:hover{color:var(--pink-soft);text-shadow:0 0 10px rgba(255,182,217,.7)}
+.gate-btn{width:100%}
+.gate-message{color:var(--pink-hot);font-size:.9rem;min-height:1.65em;margin-top:16px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
 @media (min-width:640px){
   section{padding-top:84px}
   .grid{grid-template-columns:1fr 1fr}
@@ -242,7 +285,26 @@ footer .tiny{margin-top:14px;font-size:.72rem;letter-spacing:.2em;text-transform
 }
 </style>
 </head>
-<body>
+<body class="locked">
+
+<div class="gate-overlay" id="gate-overlay" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div class="gate-card" id="gate-card">
+    <p class="gate-title" id="gate-title">Hi Sunshine</p>
+    <p class="gate-sub">this page is only for one person</p>
+    <form class="gate-form" id="gate-form" novalidate>
+      <div class="gate-field">
+        <label class="sr-only" for="gate-password">Password</label>
+        <input class="gate-input" type="password" id="gate-password" name="password" placeholder="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Password" autofocus>
+        <button type="button" class="gate-toggle" id="gate-toggle" aria-label="Show password" aria-pressed="false">show</button>
+      </div>
+      <button type="submit" class="btn-pink gate-btn" id="gate-unlock">Unlock</button>
+    </form>
+    <p class="gate-message" id="gate-message" role="alert" aria-live="polite"></p>
+  </div>
+</div>
+<script>
+try{if(sessionStorage.getItem('sunshine_unlocked')==='1'){document.getElementById('gate-overlay').hidden=true;document.body.classList.remove('locked');}}catch(err){}
+</script>
 
 <nav aria-label="Sections">
   <a href="#bad-day">Bad Day</a>
@@ -402,6 +464,108 @@ footer .tiny{margin-top:14px;font-size:.72rem;letter-spacing:.2em;text-transform
 function startOfDay(date){
   return new Date(date.getFullYear(), date.getMonth(), date.getDate());
 }
+
+(function passwordGate(){
+  var PASSWORD_HASH = 'a941a4c4fd0c01cddef61b8be963bf4c1e2b0811c037ce3f1835fddf6ef6c223';
+  var WRONG_MESSAGES = [
+    "Nope. Only Sunshine knows.",
+    "Try what I call you.",
+    "Hint: it's you."
+  ];
+  var overlay = document.getElementById('gate-overlay');
+  var card = document.getElementById('gate-card');
+  var form = document.getElementById('gate-form');
+  var input = document.getElementById('gate-password');
+  var toggle = document.getElementById('gate-toggle');
+  var message = document.getElementById('gate-message');
+  if (!overlay || !card || !form || !input || !message) return;
+  var content = Array.prototype.slice.call(document.querySelectorAll('nav, header, main, footer'));
+  var attempts = 0;
+  var unlocked = false;
+
+  function isUnlocked(){
+    try { return sessionStorage.getItem('sunshine_unlocked') === '1'; } catch (err) { return false; }
+  }
+  function lockContent(){
+    document.documentElement.classList.add('locked');
+    document.body.classList.add('locked');
+    content.forEach(function(el){
+      el.setAttribute('inert', '');
+      el.setAttribute('aria-hidden', 'true');
+    });
+  }
+  function unlockContent(){
+    document.documentElement.classList.remove('locked');
+    document.body.classList.remove('locked');
+    content.forEach(function(el){
+      el.removeAttribute('inert');
+      el.removeAttribute('aria-hidden');
+    });
+  }
+  function showWrong(){
+    message.textContent = WRONG_MESSAGES[attempts % WRONG_MESSAGES.length];
+    attempts++;
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    card.classList.add('shake');
+    input.value = '';
+    input.focus();
+  }
+  function unlock(){
+    unlocked = true;
+    try { sessionStorage.setItem('sunshine_unlocked', '1'); } catch (err) {}
+    message.textContent = '';
+    overlay.classList.add('unlocked');
+    unlockContent();
+    setTimeout(function(){ overlay.hidden = true; }, 650);
+    var heroTitle = document.querySelector('.hero h1');
+    if (heroTitle) {
+      heroTitle.setAttribute('tabindex', '-1');
+      heroTitle.focus({ preventScroll: true });
+    }
+  }
+  function verify(candidate){
+    var normalized = candidate.trim().toLowerCase();
+    var encoded = new TextEncoder().encode(normalized);
+    return crypto.subtle.digest('SHA-256', encoded).then(function(digest){
+      var hex = Array.prototype.map.call(new Uint8Array(digest), function(byte){
+        return byte.toString(16).padStart(2, '0');
+      }).join('');
+      return hex === PASSWORD_HASH;
+    });
+  }
+
+  if (isUnlocked()) {
+    unlocked = true;
+    overlay.hidden = true;
+    unlockContent();
+    return;
+  }
+
+  lockContent();
+  input.focus({ preventScroll: true });
+
+  if (toggle) {
+    toggle.addEventListener('click', function(){
+      var showing = input.type === 'text';
+      input.type = showing ? 'password' : 'text';
+      toggle.textContent = showing ? 'show' : 'hide';
+      toggle.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+      toggle.setAttribute('aria-pressed', String(!showing));
+      input.focus({ preventScroll: true });
+    });
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (unlocked) return;
+    if (!input.value.trim()) { showWrong(); return; }
+    verify(input.value).then(function(ok){
+      if (ok) unlock();
+      else showWrong();
+    }).catch(function(){ showWrong(); });
+  });
+})();
 
 (function daysCounter(){
   var start = new Date(2026, 0, 1);
