@@ -448,6 +448,11 @@ html.flash-locked,body.flash-locked{overflow:hidden}
   padding:10px 18px;min-height:40px;
 }
 .flash-skip:hover{border-color:#7dd3fc;text-shadow:0 0 10px rgba(125,211,252,.7)}
+.flash-paused{
+  position:absolute;left:18px;bottom:calc(18px + env(safe-area-inset-bottom));
+  color:#7dd3fc;font-size:.78rem;letter-spacing:.1em;
+  border:1px dashed rgba(125,211,252,.55);border-radius:999px;padding:10px 16px;
+}
 
 @media (min-width:640px){
   section{padding-top:84px}
@@ -490,6 +495,7 @@ try{if(sessionStorage.getItem('sunshine_unlocked')==='1'){document.getElementByI
     <p class="flash-phrase" id="flash-phrase" aria-live="polite"></p>
     <p class="flash-final" id="flash-final" hidden><span>You are not nothing.</span><span>You are everything.</span></p>
   </div>
+  <p class="flash-paused" id="flash-paused" hidden>paused — tap anywhere to resume</p>
   <button type="button" class="flash-skip" id="flash-skip">Skip</button>
 </div>
 
@@ -1033,39 +1039,145 @@ function startOfDay(date){
   var overlay = document.getElementById('flash-overlay');
   var phraseEl = document.getElementById('flash-phrase');
   var finalEl = document.getElementById('flash-final');
+  var pausedEl = document.getElementById('flash-paused');
   var skipBtn = document.getElementById('flash-skip');
-  if (!overlay || !phraseEl || !finalEl || !skipBtn) return;
+  if (!overlay || !phraseEl || !finalEl || !pausedEl || !skipBtn) return;
   var PHRASES = [
-    { t: 'you are nothing but everything to me', d: 400 },
-    { t: 'feeling like nothing, still my everything', d: 400 },
-    { t: 'nothing about you is nothing', d: 400 },
-    { t: 'on nothing days you are still everything', d: 400 },
-    { t: 'they see nothing, I see everything', d: 700 },
-    { t: 'not nothing, never nothing, always everything', d: 1000 },
-    { t: 'E is not nothing, E is everything constant', d: 1400 }
+    'you are nothing but everything to me',
+    'feeling like nothing, still my everything',
+    'nothing about you is nothing',
+    'on nothing days, still everything',
+    'they see nothing, I see everything',
+    'not nothing, never nothing, always everything',
+    'E is not nothing, E is everything constant',
+    'nothing changed, you are everything',
+    'your nothing day is my everything day to stay',
+    'nothing in you is empty, everything in you stayed',
+    'call yourself nothing, I call you everything',
+    'nothing lost, everything found in you',
+    'you think nothing, I think everything',
+    'nothing about your worth is nothing',
+    'everything you survived made everything',
+    'nothing day, everything person',
+    'if you are nothing, everything makes no sense',
+    'nothing could replace everything you are',
+    'quiet nothing, loud everything in my head',
+    'nothing faded, everything remained',
+    'you are not nothing, you are my everything proof',
+    'nothing broke you, everything built you',
+    'feeling nothing, meaning everything',
+    'nothing small about everything you carry',
+    'everything starts where nothing ends, you',
+    'no nothing, only everything Sunshine',
+    'nothing is your feeling, everything is your truth',
+    'I heard nothing, I stayed for everything',
+    'nothing temporary, everything constant',
+    'your everything hides on nothing days',
+    'nothing erased everything you did',
+    'everything I built, for nothing? no, for everything, you',
+    'nothing about E is nothing',
+    'everything about E is everything',
+    'nothing day does not make nothing person',
+    'everything good remembers nothing days',
+    'you gave nothing? you gave everything direction',
+    'nothing in my life stayed like everything you',
+    'feel nothing, be everything, both true today',
+    'nothing will convince me you are not everything',
+    'everything blue, everything pink, everything you',
+    'nothing song, everything soundtrack, yours',
+    'elephant ate nothing, you are everything, TV on',
+    'nothing streak broke, everything worth stayed',
+    'open this on nothing days, read everything',
+    'nothing password, everything Sunshine',
+    'nothing home, everything home is you visiting',
+    'breath in nothing, breath out everything',
+    'final nothing, final everything, you',
+    'You are not nothing. You are everything.'
   ];
   var reduced = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-  var timers = [];
   var active = false;
+  var paused = false;
+  var phase = 'idle';
+  var deck = [];
+  var currentIndex = 0;
+  var timerId = null;
+  var stepFn = null;
+  var plannedMs = 0;
+  var remainingMs = 0;
+  var startedAt = 0;
 
   function isReduced(){ return !!(reduced && reduced.matches); }
-  function durationFor(d){ return isReduced() ? Math.max(d, 1600) : d; }
+  function baseDurationFor(index){
+    var total = deck.length;
+    if (index === total - 1) return 1400;
+    if (index === total - 2) return 1000;
+    if (index === total - 3) return 700;
+    return 400;
+  }
+  function durationFor(index){
+    var d = baseDurationFor(index);
+    return isReduced() ? Math.max(d, 1200) : d;
+  }
   function highlighted(text){
     var escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     return escaped
       .replace(/\bnothing\b/gi, '<span class="flash-word-nothing">nothing</span>')
       .replace(/\beverything\b/gi, '<span class="flash-word-everything">everything</span>');
   }
-  function clearTimers(){
-    timers.forEach(function(id){ clearTimeout(id); });
-    timers = [];
+  function shuffled(items){
+    var arr = items.slice();
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
   }
-  function finish(){
+  function clearTimer(){
+    if (timerId) { clearTimeout(timerId); timerId = null; }
+  }
+  function runStep(){
+    timerId = null;
+    var fn = stepFn;
+    stepFn = null;
+    if (fn && active) fn();
+  }
+  function schedule(fn, ms){
+    clearTimer();
+    stepFn = fn;
+    plannedMs = ms;
+    remainingMs = ms;
+    startedAt = Date.now();
+    if (!paused) timerId = setTimeout(runStep, ms);
+  }
+  function setPaused(on){
+    if (!active) return;
+    if (on && !paused) {
+      paused = true;
+      if (timerId) {
+        remainingMs = Math.max(plannedMs - (Date.now() - startedAt), 0);
+        clearTimer();
+      }
+      pausedEl.hidden = false;
+    } else if (!on && paused) {
+      paused = false;
+      pausedEl.hidden = true;
+      startedAt = Date.now();
+      plannedMs = remainingMs;
+      if (stepFn) timerId = setTimeout(runStep, remainingMs);
+    }
+  }
+  function finishNow(){
     if (!active) return;
     active = false;
-    clearTimers();
+    paused = false;
+    phase = 'idle';
+    clearTimer();
+    stepFn = null;
     overlay.hidden = true;
     finalEl.hidden = true;
+    pausedEl.hidden = true;
     phraseEl.hidden = false;
     phraseEl.style.opacity = '';
     document.documentElement.classList.remove('flash-locked');
@@ -1073,18 +1185,26 @@ function startOfDay(date){
     if (window.SunshineScreens && window.SunshineScreens.enterNothing) window.SunshineScreens.enterNothing();
   }
   function showFinal(){
+    phase = 'final';
     phraseEl.hidden = true;
     finalEl.hidden = false;
-    timers.push(setTimeout(finish, 3000));
+    schedule(finishNow, 3000);
+  }
+  function skipToFinal(){
+    if (!active) return;
+    if (phase === 'final') { finishNow(); return; }
+    if (paused) setPaused(false);
+    showFinal();
   }
   function showPhrase(index){
     if (!active) return;
-    if (index >= PHRASES.length) { showFinal(); return; }
-    var phrase = PHRASES[index];
+    if (index >= deck.length) { showFinal(); return; }
+    currentIndex = index;
+    phase = 'phrases';
     finalEl.hidden = true;
     phraseEl.hidden = false;
-    phraseEl.className = 'flash-phrase flash-v' + (index + 1);
-    phraseEl.innerHTML = highlighted(phrase.t);
+    phraseEl.className = 'flash-phrase flash-v' + ((index % 7) + 1);
+    phraseEl.innerHTML = highlighted(deck[index]);
     if (isReduced()) {
       phraseEl.style.opacity = '0';
       window.requestAnimationFrame(function(){
@@ -1093,27 +1213,48 @@ function startOfDay(date){
     } else {
       phraseEl.style.opacity = '';
     }
-    timers.push(setTimeout(function(){ showPhrase(index + 1); }, durationFor(phrase.d)));
+    schedule(function(){ showPhrase(index + 1); }, durationFor(index));
   }
   function start(){
     if (active) return;
     active = true;
+    paused = false;
+    phase = 'phrases';
+    deck = shuffled(PHRASES);
+    currentIndex = 0;
     overlay.hidden = false;
+    pausedEl.hidden = true;
+    finalEl.hidden = true;
     document.documentElement.classList.add('flash-locked');
     if (document.body) document.body.classList.add('flash-locked');
     try { skipBtn.focus({ preventScroll: true }); } catch (err) {}
     showPhrase(0);
   }
 
-  skipBtn.addEventListener('click', finish);
+  skipBtn.addEventListener('click', function(e){
+    if (e) e.stopPropagation();
+    skipToFinal();
+  });
+  overlay.addEventListener('click', function(e){
+    if (!active) return;
+    if (e.target === skipBtn) return;
+    setPaused(!paused);
+  });
   overlay.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' || e.key === 'Esc') finish();
+    if (e.key === 'Escape' || e.key === 'Esc') skipToFinal();
   });
 
   window.SunshineFlash = {
     start: start,
-    skip: finish,
-    isActive: function(){ return active; }
+    skip: skipToFinal,
+    finish: finishNow,
+    pause: function(){ setPaused(true); },
+    resume: function(){ setPaused(false); },
+    isActive: function(){ return active; },
+    isPaused: function(){ return paused; },
+    getDeck: function(){ return deck.slice(); },
+    getIndex: function(){ return currentIndex; },
+    getPhase: function(){ return phase; }
   };
 })();
 
