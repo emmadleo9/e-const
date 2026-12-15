@@ -460,11 +460,53 @@ html.flash-locked,body.flash-locked{overflow:hidden}
   border:1px dashed rgba(125,211,252,.55);border-radius:999px;padding:10px 16px;
 }
 
+.time-greeting{font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(1.5rem,6vw,2rem);color:var(--pink);line-height:1.25;text-shadow:0 0 16px rgba(255,182,217,.55);margin-top:16px;min-height:1.3em}
+.letters-grid{display:grid;gap:16px;margin-top:34px}
+.letter-card{text-align:left}
+.letter-seal{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-light)}
+.letter-card h3{font-size:1.7rem;margin:8px 0 6px}
+.letter-intro{color:var(--muted);font-size:.88rem}
+.letter-open{margin-top:14px}
+.letter-body{margin-top:18px;border-top:1px dashed rgba(59,130,246,.5);padding-top:16px;color:var(--blue-soft);display:grid;gap:12px}
+.letter-body p{font-size:.95rem}
+.letter-song{margin-top:4px}
+.letter-locked{opacity:.6}
+.pull-display{font-family:'Dancing Script',cursive;font-weight:600;font-size:clamp(1.5rem,6vw,1.9rem);line-height:1.35;color:var(--pink);text-shadow:0 0 16px rgba(255,182,217,.5);text-align:center;min-height:2.7em;margin:14px 0 4px}
+.big-emoji{font-size:3.2rem;line-height:1;text-align:center}
+.small-note{text-align:center;color:var(--muted);font-size:.78rem;margin-top:12px}
+.center-actions{display:flex;justify-content:center;margin-top:14px}
+.mission-text{text-align:center;font-size:1.15rem;color:var(--text);min-height:2.2em;margin-top:10px}
+.voice-btn{width:100%;margin-top:12px}
+.voice-btn.is-missing{opacity:.45}
+.comfort-input{width:100%;padding:15px 18px;background:#04060c;color:var(--text);border:1px solid rgba(59,130,246,.65);border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:1rem;margin-top:14px}
+.comfort-input:focus{outline:none;border-color:var(--blue-light);box-shadow:var(--glow)}
+.dissolve-stage{display:grid;place-items:center;min-height:3.2em;margin-top:14px}
+.dissolve-text{font-family:'Dancing Script',cursive;font-weight:600;font-size:1.6rem;line-height:1.3;color:var(--blue-light);text-align:center;word-break:break-word}
+.dissolve-text span{display:inline-block;transition:opacity 1.4s ease,filter 1.4s ease,transform 1.4s ease}
+.dissolve-text.dissolving span{opacity:0;filter:blur(7px);transform:translateY(16px)}
+.ground-progress{text-align:center;color:var(--blue-light);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;margin-top:12px}
+.ground-step{text-align:center;font-size:1.02rem;color:var(--text);min-height:3.4em;margin-top:10px}
+.hug-zone{display:flex;flex-direction:column;align-items:center;margin-top:14px}
+.hug-btn{width:120px;height:120px;border-radius:50%;cursor:pointer;border:2px solid var(--blue-light);background:radial-gradient(circle at 35% 32%,#dbeafe,var(--blue-light) 55%,var(--blue));box-shadow:0 0 24px rgba(59,130,246,.55);font-size:3rem;line-height:1;color:#05070d;transition:transform .2s;touch-action:none;user-select:none;-webkit-user-select:none}
+.hug-btn.holding{transform:scale(1.08)}
+.countdown-num{font-family:'Dancing Script',cursive;font-weight:700;font-size:3.2rem;line-height:1;color:var(--blue-light);text-shadow:0 0 20px rgba(59,130,246,.6)}
+.photo-date{display:block;font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--blue-light);margin-top:8px}
+.badges-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:34px}
+.badge{text-align:center}
+.badge .b-emoji{font-size:2.1rem;line-height:1.2;filter:grayscale(1);opacity:.35}
+.badge.unlocked .b-emoji{filter:none;opacity:1;text-shadow:0 0 16px rgba(255,182,217,.6)}
+.badge.locked{opacity:.55}
+.badge .b-name{font-family:'Dancing Script',cursive;font-weight:700;font-size:1.35rem;color:var(--pink);margin-top:6px}
+.badge .b-desc{font-size:.75rem;color:var(--muted);margin-top:4px}
+.badge .b-state{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-light);margin-top:8px}
+
 @media (min-width:640px){
   section{padding-top:84px}
   .grid{grid-template-columns:1fr 1fr}
   .grid .wide{grid-column:1/-1}
   .gallery-grid{grid-template-columns:repeat(3,1fr)}
+  .letters-grid{grid-template-columns:1fr 1fr}
+  .badges-grid{grid-template-columns:repeat(3,1fr)}
   .terminal-body{min-height:195px}
   .quote-text{min-height:2.7em}
 }
@@ -622,6 +664,8 @@ try{if(sessionStorage.getItem('sunshine_unlocked')==='1'){document.getElementByI
 <nav aria-label="Sections">
   <a href="#screen-mood" id="nav-mood-link">Bad Day</a>
   <a href="#streak">Streak</a>
+  <a href="#letters">Letters</a>
+  <a href="#comfort">Comfort</a>
   <a href="#quotes">Quotes</a>
   <a href="#music">Music</a>
   <a href="#gallery">Memory Lane</a>
@@ -631,6 +675,7 @@ try{if(sessionStorage.getItem('sunshine_unlocked')==='1'){document.getElementByI
   <p class="eyebrow">e-const · a constant thing</p>
   <h1>Hi Sunshine</h1>
   <p class="subtitle">You are <span class="pink">not nothing.</span></p>
+  <p class="time-greeting" id="time-greeting" aria-live="polite"></p>
   <div class="days-card">
     <div class="big">Day <span id="day-number">1</span></div>
     <div class="counting-line">of Sunshine, and counting</div>
@@ -656,6 +701,165 @@ try{if(sessionStorage.getItem('sunshine_unlocked')==='1'){document.getElementByI
         <p class="streak-last" id="streak-last"></p>
       </div>
     </div>
+  </section>
+
+  <section id="letters" aria-labelledby="letters-title">
+    <p class="eyebrow">sealed with intention</p>
+    <h2 class="section-title" id="letters-title">Open This When…</h2>
+    <p class="section-sub">for the exact moment you need it</p>
+    <div class="letters-grid">
+
+      <article class="card letter-card" id="letter-low">
+        <p class="letter-seal">mood · anytime</p>
+        <h3>Open when the day feels like nothing</h3>
+        <p class="letter-intro">For the days the flash sequence was made for.</p>
+        <button type="button" class="btn-blue letter-open">Break the seal</button>
+        <div class="letter-body" hidden>
+          <p>Hey. If today feels like nothing, stay here a while anyway. Feeling nothing is weather — it passes through, it is not the climate of you.</p>
+          <p>You are not nothing. Never nothing. Always everything — on the loud days and the empty ones exactly the same.</p>
+          <div><button type="button" class="btn-blue letter-song" data-play-index="5">Play our song for this</button></div>
+        </div>
+      </article>
+
+      <article class="card letter-card letter-locked" id="letter-night">
+        <p class="letter-seal">time-locked · 12–4 AM</p>
+        <h3>Open at 3 AM</h3>
+        <p class="letter-intro">Sealed until midnight, for the 3 AM version of you.</p>
+        <button type="button" class="btn-blue letter-open" disabled>Sealed — opens 12–4 AM</button>
+        <div class="letter-body" hidden>
+          <p>Still awake? Me too, in the way that matters. Whatever thought is looping right now is smaller than it looks at 3 AM — both literally and truly.</p>
+          <p>Close your eyes between lines. You are everything constant, even — especially — at 3 AM.</p>
+          <div><button type="button" class="btn-blue letter-song" data-play-index="1">Play something soft</button></div>
+        </div>
+      </article>
+
+      <article class="card letter-card" id="letter-miss">
+        <p class="letter-seal">mood · anytime</p>
+        <h3>Open when you miss me</h3>
+        <p class="letter-intro">Distance is just geography. This page is proof the constant stays.</p>
+        <button type="button" class="btn-blue letter-open">Break the seal</button>
+        <div class="letter-body" hidden>
+          <p>Missing someone is just love with nowhere to sit for a minute. Sit here instead — this whole corner was built because missing you back is my full-time job.</p>
+          <p>Nothing about the distance changes what you are to me: everything, constantly.</p>
+          <div><button type="button" class="btn-blue letter-song" data-play-index="0">Play something that sounds like us</button></div>
+        </div>
+      </article>
+
+      <article class="card letter-card" id="letter-stress">
+        <p class="letter-seal">mood · anytime</p>
+        <h3>Open when everything is too much</h3>
+        <p class="letter-intro">One thing at a time. Start with this paragraph.</p>
+        <button type="button" class="btn-blue letter-open">Break the seal</button>
+        <div class="letter-body" hidden>
+          <p>Too much is a pile, and piles come apart one piece at a time. You do not have to lift the whole pile to prove you’re strong — you already did, surviving is the proof.</p>
+          <p>Rest counts. Tired showing-up counts double. Breathe first, everything else after.</p>
+          <div><button type="button" class="btn-blue letter-song" data-play-index="3">Play something with a heartbeat</button></div>
+        </div>
+      </article>
+
+      <article class="card letter-card letter-locked" id="letter-future">
+        <p class="letter-seal">time-locked · new year</p>
+        <h3>Open on New Year’s Day</h3>
+        <p class="letter-intro">The countdown below is keeping this one safe.</p>
+        <button type="button" class="btn-blue letter-open" disabled>Sealed — New Year’s Day</button>
+        <div class="letter-body" hidden>
+          <p>A brand new year, and you’re still my constant in it. Everything you survived became everything you are — and I get to watch.</p>
+          <p>New year, same Sunshine. That’s the whole resolution.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="rituals" aria-labelledby="rituals-title">
+    <p class="eyebrow">small, daily, yours</p>
+    <h2 class="section-title" id="rituals-title">Little Rituals</h2>
+    <p class="section-sub">tap something small · feel something real</p>
+    <div class="grid">
+
+      <article class="card">
+        <div class="big-emoji" aria-hidden="true">🫙</div>
+        <h3 style="text-align:center">Jar of Reasons</h3>
+        <p class="pull-display" id="jar-text">Every reason is in here, waiting.</p>
+        <div class="center-actions"><button type="button" class="btn-blue" id="jar-btn">Pull a reason</button></div>
+        <p class="small-note" id="jar-count"></p>
+      </article>
+
+      <article class="card">
+        <div class="big-emoji" aria-hidden="true">🧃</div>
+        <h3 style="text-align:center">Compliment Machine</h3>
+        <p class="pull-display" id="vend-text">Insert nothing. Compliments are free.</p>
+        <div class="center-actions"><button type="button" class="btn-blue" id="vend-btn">Dispense a compliment</button></div>
+        <p class="small-note">unlimited stock, just for you</p>
+      </article>
+
+      <article class="card wide">
+        <h3 style="text-align:center">Today’s Little Mission</h3>
+        <p class="mission-text" id="mission-text"></p>
+        <div class="center-actions"><button type="button" class="btn-blue" id="mission-btn">I did it today</button></div>
+        <p class="streak-message" id="mission-msg" aria-live="polite"></p>
+      </article>
+
+      <article class="card wide">
+        <h3 style="text-align:center">Hear Me</h3>
+        <p style="text-align:center;color:var(--muted);font-size:.85rem">recorded for bad days, good mornings, all of it</p>
+        <button type="button" class="btn-blue voice-btn" data-voice="0">▶ Good morning, Sunshine</button>
+        <button type="button" class="btn-blue voice-btn" data-voice="1">▶ You matter to me</button>
+        <button type="button" class="btn-blue voice-btn" data-voice="2">▶ Breathe with me</button>
+        <p class="small-note" id="voice-note">tap one — I’m right here</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="comfort" aria-labelledby="comfort-title">
+    <p class="eyebrow">for hard moments</p>
+    <h2 class="section-title" id="comfort-title">Comfort Corner</h2>
+    <p class="section-sub">slow down in here</p>
+    <div class="grid">
+
+      <article class="card wide">
+        <h3 style="text-align:center">Write It &amp; Let It Go</h3>
+        <input class="comfort-input" id="dissolve-input" type="text" maxlength="120" placeholder="type the thought you want gone…" aria-label="The thought you want gone">
+        <div class="dissolve-stage"><p class="dissolve-text" id="dissolve-text"></p></div>
+        <div class="center-actions"><button type="button" class="btn-blue" id="dissolve-btn">Let it go</button></div>
+        <p class="streak-message" id="dissolve-msg" aria-live="polite"></p>
+      </article>
+
+      <article class="card">
+        <h3 style="text-align:center">Ground Yourself</h3>
+        <p class="ground-progress" id="ground-progress">5 · 4 · 3 · 2 · 1</p>
+        <p class="ground-step" id="ground-step">When your head won’t stop spinning, start here. Name things out loud if you can.</p>
+        <div class="center-actions"><button type="button" class="btn-blue" id="ground-btn">Begin</button></div>
+      </article>
+
+      <article class="card">
+        <h3 style="text-align:center">Hold For A Hug</h3>
+        <div class="hug-zone">
+          <button type="button" class="hug-btn" id="hug-btn" aria-label="Press and hold for a hug">❤</button>
+        </div>
+        <p class="streak-message" id="hug-msg" aria-live="polite">Press and hold. I’m not letting go first.</p>
+        <p class="small-note" id="hug-count"></p>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="future" aria-labelledby="future-title">
+    <p class="eyebrow">something to look forward to</p>
+    <h2 class="section-title" id="future-title">Next Big Day</h2>
+    <p class="section-sub">a date worth counting to</p>
+    <div class="days-card">
+      <div class="countdown-num" id="countdown-days">–</div>
+      <div class="counting-line" id="countdown-note">counting down…</div>
+    </div>
+  </section>
+
+  <section id="badges" aria-labelledby="badges-title">
+    <p class="eyebrow">proof you keep showing up</p>
+    <h2 class="section-title" id="badges-title">Your Badges</h2>
+    <p class="section-sub">earned by simply being here</p>
+    <div class="badges-grid" id="badges-grid"></div>
   </section>
 
   <section id="quotes" aria-labelledby="quotes-title">
@@ -755,21 +959,21 @@ try{if(sessionStorage.getItem('sunshine_unlocked')==='1'){document.getElementByI
           <span class="photo-fallback">assets/sunshine-smile-2.jpg</span>
           <img class="photo-img" src="assets/sunshine-smile-2.jpg" alt="Sunshine" loading="lazy" decoding="async" onerror="this.classList.add('img-missing')">
         </div>
-        <figcaption class="photo-caption">This smile. This is the one I remember.</figcaption>
+        <figcaption class="photo-caption">This smile. This is the one I remember.<span class="photo-date">chapter one · the smile</span></figcaption>
       </figure>
       <figure class="photo-card polaroid">
         <div class="photo-frame">
           <span class="photo-fallback">assets/sunshine-aesthetic-2.jpg</span>
           <img class="photo-img" src="assets/sunshine-aesthetic-2.jpg" alt="Sunshine" loading="lazy" decoding="async" onerror="this.classList.add('img-missing')">
         </div>
-        <figcaption class="photo-caption">You were looking aesthetic that day. Awesome as you are.</figcaption>
+        <figcaption class="photo-caption">You were looking aesthetic that day. Awesome as you are.<span class="photo-date">chapter two · the aesthetic</span></figcaption>
       </figure>
       <figure class="photo-card polaroid">
         <div class="photo-frame">
           <span class="photo-fallback">assets/sunshine-aesthetic-1.jpg</span>
           <img class="photo-img" src="assets/sunshine-aesthetic-1.jpg" alt="Sunshine" loading="lazy" decoding="async" onerror="this.classList.add('img-missing')">
         </div>
-        <figcaption class="photo-caption">Sunshine, literally.</figcaption>
+        <figcaption class="photo-caption">Sunshine, literally.<span class="photo-date">chapter three · literally sunshine</span></figcaption>
       </figure>
     </div>
   </section>
@@ -1454,6 +1658,7 @@ function startOfDay(date){
       if (poppedCount >= 4) {
         if (popDoneEl) popDoneEl.textContent = 'All popped. Constant. Valued. Sunshine. Enough. Every bad thought was hiding the truth.';
         if (popNextWrap) popNextWrap.hidden = false;
+        try { if (window.SunshineAchievements) window.SunshineAchievements.unlock('games'); } catch (err) {}
       }
     });
   });
@@ -1963,6 +2168,455 @@ var quotes = [
     var kind = reconcile();
     if (kind === 'same') render('Already counted today — glowing streak saved for tomorrow too.');
     else render(messageFor(kind));
+  });
+})();
+
+(function achievements(){
+  var KEY = 'sunshine_achievements_v1';
+  var BADGES = [
+    { id: 'dayone', emoji: '🌱', name: 'Day One', desc: 'came back, even once' },
+    { id: 'streak7', emoji: '🔥', name: 'Still Counting', desc: 'a 7-day streak' },
+    { id: 'games', emoji: '🎮', name: 'Game Master', desc: 'popped every bad thought' },
+    { id: 'jar', emoji: '🫙', name: 'Jar of Sunshine', desc: 'pulled 10 reasons' },
+    { id: 'night', emoji: '🦉', name: 'Night Owl', desc: 'opened the 3 AM letter' },
+    { id: 'hug', emoji: '🤗', name: 'Hug Dealer', desc: 'held 5 hugs' },
+    { id: 'mission', emoji: '✅', name: 'Little Wins', desc: 'finished a daily mission' }
+  ];
+  var grid = document.getElementById('badges-grid');
+  if (!grid) return;
+  function load(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (err) { return []; }
+  }
+  var unlocked = load();
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify(unlocked)); } catch (err) {}
+  }
+  function render(){
+    grid.innerHTML = '';
+    BADGES.forEach(function(b){
+      var has = unlocked.indexOf(b.id) >= 0;
+      var d = document.createElement('div');
+      d.className = 'card badge ' + (has ? 'unlocked' : 'locked');
+      d.setAttribute('data-badge', b.id);
+      d.innerHTML = '<div class="b-emoji">' + b.emoji + '</div><div class="b-name">' + b.name + '</div><p class="b-desc">' + b.desc + '</p><p class="b-state">' + (has ? 'earned' : 'not yet') + '</p>';
+      grid.appendChild(d);
+    });
+  }
+  function unlock(id){
+    if (unlocked.indexOf(id) < 0) { unlocked.push(id); save(); }
+    render();
+  }
+  function refreshFromStreak(){
+    try {
+      var raw = localStorage.getItem('sunshine_data_v1');
+      if (!raw) return;
+      var s = JSON.parse(raw);
+      if (s.streak >= 1) unlock('dayone');
+      if (s.streak >= 7) unlock('streak7');
+    } catch (err) {}
+  }
+  window.SunshineAchievements = {
+    unlock: unlock,
+    has: function(id){ return unlocked.indexOf(id) >= 0; },
+    refresh: refreshFromStreak
+  };
+  render();
+  refreshFromStreak();
+})();
+
+(function timeGreetingAndCountdown(){
+  var g = document.getElementById('time-greeting');
+  if (g) {
+    var h = new Date().getHours();
+    var txt;
+    if (h < 5) txt = "3 AM thoughts? I'm right here, Sunshine.";
+    else if (h < 12) txt = 'Good morning, Sunshine.';
+    else if (h < 17) txt = "Afternoon, Sunshine. You're doing it.";
+    else if (h < 22) txt = 'Evening, Sunshine. Another day carried.';
+    else txt = "Almost sleep, Sunshine. Rest soon — I've got you.";
+    g.textContent = txt;
+  }
+  const EVENT_DATE = "2027-01-01"; // change this one line only
+  var cd = document.getElementById('countdown-days');
+  var note = document.getElementById('countdown-note');
+  if (cd) {
+    var parts = EVENT_DATE.split('-');
+    var target = startOfDay(new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])));
+    var days = Math.floor((target - startOfDay(new Date())) / 86400000);
+    if (days > 0) {
+      cd.textContent = String(days);
+      if (note) note.textContent = 'days until a brand new year — with you in it, always';
+    } else if (days === 0) {
+      cd.textContent = '0';
+      if (note) note.textContent = "it's here. Happy New Year, Sunshine.";
+    } else {
+      cd.textContent = '0';
+      if (note) note.textContent = "a brand new year already started — and you're still here, counting.";
+    }
+  }
+})();
+
+(function sealedLetters(){
+  function todayLocal(){
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.letter-card'), function(card){
+    var btn = card.querySelector('.letter-open');
+    var body = card.querySelector('.letter-body');
+    if (!btn || !body) return;
+    var locked = false;
+    if (card.id === 'letter-night') {
+      var h = new Date().getHours();
+      if (h < 4) {
+        locked = false;
+        btn.disabled = false;
+        btn.textContent = 'Break the seal';
+        card.classList.remove('letter-locked');
+      } else locked = true;
+    }
+    if (card.id === 'letter-future') {
+      if (todayLocal() >= '2027-01-01') {
+        locked = false;
+        btn.disabled = false;
+        btn.textContent = 'Break the seal';
+        card.classList.remove('letter-locked');
+      } else locked = true;
+    }
+    if (locked) return;
+    var original = btn.textContent;
+    btn.addEventListener('click', function(){
+      var willOpen = body.hidden;
+      body.hidden = !willOpen;
+      btn.textContent = willOpen ? 'Seal it back' : original;
+      if (willOpen && card.id === 'letter-night') {
+        try { if (window.SunshineAchievements) window.SunshineAchievements.unlock('night'); } catch (err) {}
+      }
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.letter-song'), function(btn){
+    btn.addEventListener('click', function(){
+      var idx = Number(btn.getAttribute('data-play-index')) || 0;
+      try { if (window.SunshinePlayer && window.SunshinePlayer.playIndex) window.SunshinePlayer.playIndex(idx); } catch (err) {}
+      var original = btn.textContent;
+      btn.textContent = 'Playing for you…';
+      setTimeout(function(){ btn.textContent = original; }, 2200);
+    });
+  });
+})();
+
+(function reasonJar(){
+  var REASONS = [
+    'You are not nothing — you are everything, constantly.',
+    'Your voice is my favourite notification.',
+    'You survived every bad day so far. 100% record.',
+    'Your smile is the one I remember on hard days.',
+    'You are someone’s whole sky, even tired.',
+    'Everything you carry, you carry beautifully.',
+    'You are the playlist. All six songs, all yours.',
+    'Nothing about you is nothing. Checked. Constant.',
+    'Your presence is the gift; everything else is wrapping.',
+    'You make ordinary days worth opening this page for.',
+    'The elephant ate nothing. You are still everything.',
+    'You are loved in the loud way and the quiet way.'
+  ];
+  var COUNT_KEY = 'sunshine_jar_count_v1';
+  var btn = document.getElementById('jar-btn');
+  var textEl = document.getElementById('jar-text');
+  var countEl = document.getElementById('jar-count');
+  if (!btn || !textEl) return;
+  var lastIndex = -1;
+  function loadCount(){
+    try { return Number(localStorage.getItem(COUNT_KEY)) || 0; } catch (err) { return 0; }
+  }
+  function showCount(n){
+    if (countEl) countEl.textContent = n === 0 ? '' : (n === 1 ? '1 reason pulled — keep going' : n + ' reasons pulled');
+  }
+  showCount(loadCount());
+  btn.addEventListener('click', function(){
+    var n;
+    do { n = Math.floor(Math.random() * REASONS.length); } while (REASONS.length > 1 && n === lastIndex);
+    lastIndex = n;
+    textEl.textContent = REASONS[n];
+    var count = loadCount() + 1;
+    try { localStorage.setItem(COUNT_KEY, String(count)); } catch (err) {}
+    showCount(count);
+    if (count >= 10) {
+      try { if (window.SunshineAchievements) window.SunshineAchievements.unlock('jar'); } catch (err) {}
+    }
+  });
+})();
+
+(function complimentMachine(){
+  var COMPLIMENTS = [
+    'Sunshine, you look like good news feels.',
+    'Your aesthetic could crash a gallery. Literally.',
+    'You have main-character energy on a Tuesday.',
+    'Your laugh should be a ringtone.',
+    'Even your bad days have better style than most people’s good ones.',
+    'You are, objectively, extremely cute. Peer-reviewed.',
+    'Your smile: sunshine, literally. Case closed.',
+    'You carry “everything” like it’s light work.',
+    'Elephant-approved. TV on. Certified Sunshine.',
+    'If compliments were currency, you’d own this page.',
+    'You make “nothing days” look like chapters, not endings.',
+    'Constant. Valued. Enough. And annoyingly adorable about it.'
+  ];
+  var btn = document.getElementById('vend-btn');
+  var textEl = document.getElementById('vend-text');
+  if (!btn || !textEl) return;
+  var lastIndex = -1;
+  btn.addEventListener('click', function(){
+    var n;
+    do { n = Math.floor(Math.random() * COMPLIMENTS.length); } while (COMPLIMENTS.length > 1 && n === lastIndex);
+    lastIndex = n;
+    textEl.textContent = COMPLIMENTS[n];
+  });
+})();
+
+(function dailyMission(){
+  var MISSIONS = [
+    'Drink a full glass of water',
+    'Step outside for two minutes',
+    'Smile at one person today',
+    'Text someone you trust',
+    'Stretch for one minute, properly',
+    'Look at the sky once, on purpose',
+    'Eat something you actually like',
+    'Say one kind thing about yourself out loud',
+    'Make your bed — small proof counts',
+    'Listen to your favourite song all the way through',
+    'Write down one thing that went okay today',
+    'Rest without earning it first'
+  ];
+  var KEY = 'sunshine_mission_v1';
+  var textEl = document.getElementById('mission-text');
+  var btn = document.getElementById('mission-btn');
+  var msgEl = document.getElementById('mission-msg');
+  if (!textEl || !btn) return;
+  function dateKey(date){
+    var m = String(date.getMonth() + 1).padStart(2, '0');
+    var d = String(date.getDate()).padStart(2, '0');
+    return date.getFullYear() + '-' + m + '-' + d;
+  }
+  var today = startOfDay(new Date());
+  var yearStart = startOfDay(new Date(today.getFullYear(), 0, 1));
+  var dayIndex = Math.floor((today - yearStart) / 86400000) % MISSIONS.length;
+  textEl.textContent = MISSIONS[dayIndex];
+  var todayKey = dateKey(new Date());
+  function renderDone(){
+    btn.disabled = true;
+    btn.textContent = 'Done today. Proud of you.';
+    if (msgEl) msgEl.textContent = 'Mission complete. Little wins are still wins, Sunshine.';
+  }
+  try {
+    if (localStorage.getItem(KEY) === todayKey) renderDone();
+  } catch (err) {}
+  btn.addEventListener('click', function(){
+    try { localStorage.setItem(KEY, todayKey); } catch (err) {}
+    renderDone();
+    try { if (window.SunshineAchievements) window.SunshineAchievements.unlock('mission'); } catch (err) {}
+  });
+})();
+
+(function voiceNotes(){
+  var NOTES = [
+    { label: 'Good morning, Sunshine', src: 'assets/audio/good-morning-sunshine.mp3' },
+    { label: 'You matter to me', src: 'assets/audio/you-matter-to-me.mp3' },
+    { label: 'Breathe with me', src: 'assets/audio/breathe-with-me.mp3' }
+  ];
+  var noteEl = document.getElementById('voice-note');
+  var voice = document.createElement('audio');
+  voice.preload = 'auto';
+  var currentBtn = null;
+  var currentIndex = -1;
+  function resetButtons(){
+    Array.prototype.forEach.call(document.querySelectorAll('.voice-btn'), function(b){
+      if (!b.classList.contains('is-missing')) {
+        var i = Number(b.getAttribute('data-voice')) || 0;
+        b.textContent = '▶ ' + NOTES[i].label;
+      }
+    });
+  }
+  function markMissing(btn, idx){
+    btn.classList.add('is-missing');
+    btn.disabled = true;
+    btn.textContent = NOTES[idx].label + ' — voice coming soon';
+    if (noteEl) noteEl.textContent = 'that recording is on its way — ' + NOTES[idx].label.toLowerCase() + ' will live here';
+    if (currentBtn === btn) { currentBtn = null; currentIndex = -1; }
+  }
+  voice.addEventListener('error', function(){
+    if (currentBtn) markMissing(currentBtn, currentIndex);
+  });
+  voice.addEventListener('playing', function(){
+    if (currentBtn) currentBtn.textContent = '❚❚ ' + NOTES[currentIndex].label;
+  });
+  voice.addEventListener('ended', function(){
+    resetButtons();
+    currentBtn = null;
+    currentIndex = -1;
+    if (noteEl) noteEl.textContent = "that's what I wanted you to hear. again anytime.";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.voice-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var idx = Number(btn.getAttribute('data-voice')) || 0;
+      if (currentBtn === btn && !voice.paused) {
+        try { voice.pause(); } catch (err) {}
+        resetButtons();
+        currentBtn = null;
+        currentIndex = -1;
+        return;
+      }
+      resetButtons();
+      currentBtn = btn;
+      currentIndex = idx;
+      voice.src = NOTES[idx].src;
+      try {
+        var p = voice.play();
+        if (p && p.catch) p.catch(function(){ markMissing(btn, idx); });
+      } catch (err) { markMissing(btn, idx); }
+    });
+  });
+})();
+
+(function writeAndDissolve(){
+  var input = document.getElementById('dissolve-input');
+  var stage = document.getElementById('dissolve-text');
+  var btn = document.getElementById('dissolve-btn');
+  var msg = document.getElementById('dissolve-msg');
+  if (!input || !stage || !btn) return;
+  btn.addEventListener('click', function(){
+    var text = input.value.trim();
+    if (!text) {
+      if (msg) msg.textContent = 'Type it first — get it out of your head.';
+      return;
+    }
+    stage.innerHTML = '';
+    stage.classList.remove('dissolving');
+    text.split('').forEach(function(ch, i){
+      var s = document.createElement('span');
+      s.textContent = ch === ' ' ? ' ' : ch;
+      s.style.transitionDelay = (i * 90) + 'ms';
+      stage.appendChild(s);
+    });
+    if (msg) msg.textContent = 'Watch it go…';
+    input.value = '';
+    window.requestAnimationFrame(function(){
+      window.requestAnimationFrame(function(){ stage.classList.add('dissolving'); });
+    });
+    setTimeout(function(){
+      stage.innerHTML = '';
+      stage.classList.remove('dissolving');
+      if (msg) msg.textContent = "Gone. You don't have to carry that one, Sunshine.";
+    }, text.length * 90 + 1700);
+  });
+  input.addEventListener('keydown', function(e){
+    if (e.key === 'Enter') btn.click();
+  });
+})();
+
+(function groundingExercise(){
+  var STEPS = [
+    'Name 5 things you can see. Say them out loud if you can.',
+    'Name 4 things you can feel — warmth, fabric, air on your skin.',
+    'Name 3 things you can hear, however small.',
+    'Name 2 things you can smell.',
+    'Name 1 thing you can taste.',
+    "You're here. You're safe. Breathe with me: in… and out…"
+  ];
+  var HOME_TEXT = 'When your head won’t stop spinning, start here. Name things out loud if you can.';
+  var stepEl = document.getElementById('ground-step');
+  var progEl = document.getElementById('ground-progress');
+  var btn = document.getElementById('ground-btn');
+  if (!stepEl || !btn) return;
+  var stepIdx = -1;
+  btn.addEventListener('click', function(){
+    if (stepIdx >= STEPS.length) {
+      stepIdx = -1;
+      stepEl.textContent = HOME_TEXT;
+      if (progEl) progEl.textContent = '5 · 4 · 3 · 2 · 1';
+      btn.textContent = 'Begin';
+      return;
+    }
+    stepIdx++;
+    stepEl.textContent = STEPS[stepIdx];
+    if (progEl) progEl.textContent = stepIdx < 5 ? 'Step ' + (stepIdx + 1) + ' of 5' : 'Done — whenever you’re ready, again';
+    btn.textContent = stepIdx >= STEPS.length - 1 ? 'Start again' : 'Next';
+  });
+})();
+
+(function holdForHug(){
+  var btn = document.getElementById('hug-btn');
+  var msg = document.getElementById('hug-msg');
+  var countEl = document.getElementById('hug-count');
+  if (!btn) return;
+  var KEY = 'sunshine_hug_count_v1';
+  var timer = null;
+  var startedAt = 0;
+  var holding = false;
+  function loadCount(){
+    try { return Number(localStorage.getItem(KEY)) || 0; } catch (err) { return 0; }
+  }
+  function showCount(n){
+    if (countEl) countEl.textContent = n === 0 ? '' : (n === 1 ? '1 hug kept' : n + ' hugs kept');
+  }
+  showCount(loadCount());
+  function stop(secs){
+    if (timer) { clearInterval(timer); timer = null; }
+    holding = false;
+    btn.classList.remove('holding');
+    btn.style.transform = '';
+    if (secs < 1) {
+      if (msg) msg.textContent = 'Too quick — hold me properly this time.';
+      return;
+    }
+    var count = loadCount() + 1;
+    try { localStorage.setItem(KEY, String(count)); } catch (err) {}
+    showCount(count);
+    if (msg) msg.textContent = secs >= 5
+      ? 'That was a real hug. ' + count + (count === 1 ? ' hug' : ' hugs') + ' kept, Sunshine.'
+      : 'Held for ' + secs.toFixed(1) + 's. ' + count + (count === 1 ? ' hug' : ' hugs') + ' kept.';
+    if (count >= 5) {
+      try { if (window.SunshineAchievements) window.SunshineAchievements.unlock('hug'); } catch (err) {}
+    }
+  }
+  btn.addEventListener('pointerdown', function(e){
+    if (holding) return;
+    e.preventDefault();
+    holding = true;
+    startedAt = Date.now();
+    btn.classList.add('holding');
+    if (msg) msg.textContent = "Holding… I've got you.";
+    timer = setInterval(function(){
+      var secs = (Date.now() - startedAt) / 1000;
+      btn.style.transform = 'scale(' + (1.08 + Math.min(secs, 10) * 0.02) + ')';
+      if (msg) msg.textContent = 'Holding… ' + secs.toFixed(1) + 's — I’ve got you.';
+    }, 100);
+  });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(function(evt){
+    btn.addEventListener(evt, function(){
+      if (!holding) return;
+      stop((Date.now() - startedAt) / 1000);
+    });
+  });
+  btn.addEventListener('click', function(e){ e.preventDefault(); });
+  btn.addEventListener('keydown', function(e){
+    if ((e.key === 'Enter' || e.key === ' ') && !holding) {
+      e.preventDefault();
+      btn.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+    }
+  });
+  btn.addEventListener('keyup', function(e){
+    if ((e.key === 'Enter' || e.key === ' ') && holding) {
+      e.preventDefault();
+      stop((Date.now() - startedAt) / 1000);
+    }
   });
 })();
 </script>
