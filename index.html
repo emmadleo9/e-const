@@ -300,9 +300,12 @@ body{padding-bottom:112px}
 .elephant{position:absolute;right:5%;bottom:8px;font-size:104px;line-height:1;z-index:1;filter:drop-shadow(0 0 18px rgba(59,130,246,.55))}
 .banana-btn{
   position:absolute;z-index:2;font-size:46px;line-height:1;background:none;border:none;cursor:pointer;padding:8px;
-  transition:transform .55s ease-in,opacity .55s ease-in;
+  transition:transform .3s ease-in,opacity .3s ease-in,left .18s ease-out,top .18s ease-out;
+  animation:banana-dodge .6s ease-in-out infinite alternate;
 }
-.banana-btn.flying{pointer-events:none}
+@keyframes banana-dodge{from{translate:0 0}to{translate:7px -14px}}
+.banana-btn.flying{pointer-events:none;animation:none}
+.anger-line{font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(1.45rem,6vw,2rem);line-height:1.25;text-align:center;color:var(--pink);text-shadow:0 0 16px rgba(255,182,217,.55);margin-top:10px}
 .feed-score{text-align:center;font-family:'Dancing Script',cursive;font-size:2.2rem;color:var(--blue-light);text-shadow:0 0 16px rgba(59,130,246,.5);margin-top:14px}
 .feed-message{text-align:center;color:var(--text);font-weight:700;min-height:1.7em;margin-top:8px}
 .bubble-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:380px;margin:22px auto 0}
@@ -623,7 +626,7 @@ try{if(sessionStorage.getItem('sunshine_unlocked')==='1'){document.getElementByI
       <div id="game-feed" hidden>
         <p class="game-step">Game 2 of 3 · Feed The Elephant</p>
         <h3>Feed The Elephant</h3>
-        <p class="quiz-q">Tap the bananas — every one flies straight to the elephant.</p>
+        <p class="anger-line">Tap the banana as hard as possible to Release your anger, Sunshine.</p>
         <div class="feed-stage" id="feed-stage">
           <span class="elephant" id="feed-elephant" aria-hidden="true">🐘</span>
         </div>
@@ -1213,6 +1216,7 @@ function startOfDay(date){
   function enterBadDay(){
     moveQuoteHome();
     movePlaylistHome();
+    try { if (window.SunshineGames && window.SunshineGames.resetQuiz) window.SunshineGames.resetQuiz(); } catch (err) {}
     showScreen('badday');
   }
   function enterOkay(){
@@ -1549,12 +1553,22 @@ function startOfDay(date){
       if (el) el.hidden = key !== name;
     });
   }
+  function shuffledCopy(items){
+    var arr = items.slice();
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
   function renderQuestion(){
     var item = QUIZ[quizIndex];
     questionEl.textContent = 'Question ' + (quizIndex + 1) + ' of 4: ' + item.q;
     feedbackEl.textContent = '';
     optionsEl.innerHTML = '';
-    item.options.forEach(function(opt){
+    shuffledCopy(item.options).forEach(function(opt){
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'quiz-opt';
@@ -1594,50 +1608,98 @@ function startOfDay(date){
   function updateScore(){
     if (scoreEl) scoreEl.textContent = feedScore + '/' + FEED_GOAL;
   }
+  var ANGER_LINES = [
+    'Take that! That one is for the bad day.',
+    'Harder! You are doing great, Sunshine.',
+    'Let it out — one flying banana at a time.',
+    'Yes! Anger released, elephant fed.',
+    'Smash that bad-day energy straight into the elephant!',
+    'The elephant believes in your arm. Fearsome.',
+    'That banana never stood a chance. Neither did the anger.',
+    'Release complete…ish. Again! Again!'
+  ];
+  var lastAngerIndex = -1;
+  var flyingCount = 0;
+  function randomBananaPos(b){
+    b.style.left = (2 + Math.random() * 74) + '%';
+    b.style.top = (4 + Math.random() * 64) + '%';
+  }
   function spawnBanana(){
-    if (feedScore >= FEED_GOAL) return;
+    if (feedScore + flyingCount >= FEED_GOAL) return;
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'banana-btn';
     b.textContent = '🍌';
-    b.setAttribute('aria-label', 'Banana — tap to feed the elephant');
-    b.style.left = (4 + Math.random() * 60) + '%';
-    b.style.top = (5 + Math.random() * 46) + '%';
+    b.setAttribute('aria-label', 'Banana — tap hard to feed the elephant and release your anger');
+    randomBananaPos(b);
+    b.style.rotate = Math.round(-28 + Math.random() * 56) + 'deg';
+    b.style.animationDuration = (0.4 + Math.random() * 0.45) + 's';
+    b.style.animationDelay = (-Math.random() * 0.5) + 's';
+    var lastDodge = 0;
+    b.addEventListener('pointerenter', function(){
+      if (b.classList.contains('flying')) return;
+      var now = Date.now();
+      if (now - lastDodge < 400 || Math.random() < 0.4) return;
+      lastDodge = now;
+      randomBananaPos(b);
+    });
     b.addEventListener('click', function(){ feedBanana(b); });
     stageEl.appendChild(b);
   }
   function feedBanana(b){
     if (b.classList.contains('flying')) return;
     b.classList.add('flying');
+    flyingCount++;
+    b.style.animation = 'none';
     var bRect = b.getBoundingClientRect();
     var eRect = elephantEl.getBoundingClientRect();
     var dx = (eRect.left + eRect.width * 0.16) - (bRect.left + bRect.width / 2);
     var dy = (eRect.top + eRect.height * 0.44) - (bRect.top + bRect.height / 2);
-    b.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(.25) rotate(24deg)';
-    b.style.opacity = '0.15';
+    b.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(.2) rotate(30deg)';
+    b.style.opacity = '0.1';
+    if (feedMessageEl) {
+      var n;
+      do { n = Math.floor(Math.random() * ANGER_LINES.length); } while (ANGER_LINES.length > 1 && n === lastAngerIndex);
+      lastAngerIndex = n;
+      feedMessageEl.textContent = ANGER_LINES[n];
+    }
+    spawnBanana();
     setTimeout(function(){
       b.remove();
+      flyingCount = Math.max(flyingCount - 1, 0);
       feedScore++;
       updateScore();
       if (feedScore >= FEED_GOAL) {
-        if (feedMessageEl) feedMessageEl.textContent = '11/11. No plastic. No TV. TV is ON.';
+        if (feedMessageEl) feedMessageEl.textContent = '11/11. Anger: released. No plastic. No TV. TV is ON.';
         if (feedNextWrap) feedNextWrap.hidden = false;
-      } else {
-        spawnBanana();
       }
-    }, 560);
+    }, 320);
   }
   function startFeed(){
     feedScore = 0;
+    flyingCount = 0;
     updateScore();
     if (feedMessageEl) feedMessageEl.textContent = '';
     if (feedNextWrap) feedNextWrap.hidden = true;
     Array.prototype.forEach.call(stageEl.querySelectorAll('.banana-btn'), function(b){ b.remove(); });
     spawnBanana();
+    spawnBanana();
   }
 
   renderQuestion();
   updateScore();
+
+  window.SunshineGames = {
+    resetQuiz: function(){
+      quizIndex = 0;
+      totalTries = 0;
+      wrongTries = 0;
+      if (quizMain) quizMain.hidden = false;
+      if (quizEnd) quizEnd.hidden = true;
+      showGame('quiz');
+      renderQuestion();
+    }
+  };
 
   if (quizFeedBtn) quizFeedBtn.addEventListener('click', function(){
     showGame('feed');
