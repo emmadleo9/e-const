@@ -538,7 +538,7 @@ html.flash-locked,body.flash-locked{overflow:hidden}
   </div>
 </div>
 <script>
-try{if(sessionStorage.getItem('sunshine_unlocked')==='1'){document.getElementById('gate-overlay').hidden=true;document.body.classList.remove('locked');}}catch(err){}
+try{if(sessionStorage.getItem('sunshine_unlocked_v2')==='1'){document.getElementById('gate-overlay').hidden=true;document.body.classList.remove('locked');}}catch(err){}
 </script>
 
 <div class="flash-overlay" id="flash-overlay" hidden role="dialog" aria-modal="true" aria-label="A message for you">
@@ -1014,6 +1014,11 @@ function startOfDay(date){
   return new Date(date.getFullYear(), date.getMonth(), date.getDate());
 }
 
+try {
+  ['sunshine_data_v1', 'sunshine_player_v1', 'sunshine_achievements_v1', 'sunshine_jar_count_v1', 'sunshine_hug_count_v1', 'sunshine_mission_v1'].forEach(function(k){ localStorage.removeItem(k); });
+  sessionStorage.removeItem('sunshine_unlocked');
+} catch (err) {}
+
 (function passwordGate(){
   var PASSWORD_HASH = 'a941a4c4fd0c01cddef61b8be963bf4c1e2b0811c037ce3f1835fddf6ef6c223';
   var WRONG_MESSAGES = [
@@ -1032,7 +1037,7 @@ function startOfDay(date){
   var unlocked = false;
 
   function isUnlocked(){
-    try { return sessionStorage.getItem('sunshine_unlocked') === '1'; } catch (err) { return false; }
+    try { return sessionStorage.getItem('sunshine_unlocked_v2') === '1'; } catch (err) { return false; }
   }
   function lockContent(){
     document.documentElement.classList.add('locked');
@@ -1061,7 +1066,7 @@ function startOfDay(date){
   }
   function unlock(){
     unlocked = true;
-    try { sessionStorage.setItem('sunshine_unlocked', '1'); } catch (err) {}
+    try { sessionStorage.setItem('sunshine_unlocked_v2', '1'); } catch (err) {}
     message.textContent = '';
     overlay.classList.add('unlocked');
     unlockContent();
@@ -1800,7 +1805,7 @@ var quotes = [
     { title: "Fever", artist: "BUCKSHOT, fakemink", src: "assets/music/BUCKSHOT%20%26%20FAKEMINK%20-%20FEVER.mp3" },
     { title: "Nothing Is Lost", artist: "The Weeknd", src: "assets/music/The%20Weeknd%20-%20Nothing%20Is%20Lost%20(You%20Give%20Me%20Strength)%20(Official%20Lyric%20Video).mp3" }
   ];
-  var SETTINGS_KEY = 'sunshine_player_v1';
+  var SETTINGS_KEY = 'sunshine_player_v2';
   var audio = document.getElementById('sunshine-audio');
   var nextAudio = document.getElementById('sunshine-audio-next');
   var playBtn = document.getElementById('mp-play');
@@ -2129,7 +2134,7 @@ var quotes = [
 })();
 
 (function streakCounter(){
-  var STORAGE_KEY = 'sunshine_data_v1';
+  var STORAGE_KEY = 'sunshine_data_v2';
   var btn = document.getElementById('streak-btn');
   var streakEl = document.getElementById('streak-count');
   var totalEl = document.getElementById('total-count');
@@ -2234,7 +2239,7 @@ var quotes = [
 })();
 
 (function achievements(){
-  var KEY = 'sunshine_achievements_v1';
+  var KEY = 'sunshine_achievements_v2';
   var BADGES = [
     { id: 'dayone', emoji: '🌱', name: 'Day One', desc: 'came back, even once' },
     { id: 'streak7', emoji: '🔥', name: 'Still Counting', desc: 'a 7-day streak' },
@@ -2274,7 +2279,7 @@ var quotes = [
   }
   function refreshFromStreak(){
     try {
-      var raw = localStorage.getItem('sunshine_data_v1');
+      var raw = localStorage.getItem('sunshine_data_v2');
       if (!raw) return;
       var s = JSON.parse(raw);
       if (s.streak >= 1) unlock('dayone');
@@ -2388,7 +2393,7 @@ var quotes = [
     'The elephant ate nothing. You are still everything.',
     'You are loved in the loud way and the quiet way.'
   ];
-  var COUNT_KEY = 'sunshine_jar_count_v1';
+  var COUNT_KEY = 'sunshine_jar_count_v2';
   var btn = document.getElementById('jar-btn');
   var textEl = document.getElementById('jar-text');
   var countEl = document.getElementById('jar-count');
@@ -2457,7 +2462,7 @@ var quotes = [
     'Write down one thing that went okay today',
     'Rest without earning it first'
   ];
-  var KEY = 'sunshine_mission_v1';
+  var KEY = 'sunshine_mission_v2';
   var textEl = document.getElementById('mission-text');
   var btn = document.getElementById('mission-btn');
   var msgEl = document.getElementById('mission-msg');
@@ -2618,7 +2623,7 @@ var quotes = [
   var msg = document.getElementById('hug-msg');
   var countEl = document.getElementById('hug-count');
   if (!btn) return;
-  var KEY = 'sunshine_hug_count_v1';
+  var KEY = 'sunshine_hug_count_v2';
   var timer = null;
   var startedAt = 0;
   var holding = false;
