@@ -2579,8 +2579,7 @@ var quotes = [
 })();
 
 (function todaysNote(){
-  var NOTES = [
-    `Sometimes, you seem to me like a shattered dream,
+  var POEM_2026_12_16 = `Sometimes, you seem to me like a shattered dream,
 Like a book that has never been read.
 No matter how wretched my life may be,
 The moment I see you, it no longer feels bad.
@@ -2642,7 +2641,8 @@ Or perhaps, within its silvery glow, there exists someone like me.
 Sometimes you appear, veiled within my thoughts;
 At other times, you drift far beyond the reach of my questions.
 How could I ever forget you, when I desire you with all my heart?
-For these bonds are such that even in death, they shall never truly end.`,
+For these bonds are such that even in death, they shall never truly end.`;
+  var NOTES = [
     'You came back, Sunshine. That is the whole miracle, and you did it on an ordinary day. I am proud of the ordinary version of you too.',
     'From me to you, today: you stopped smoking. I noticed. I never stopped noticing.',
     'Lola says hi. Officially. She has been promoted to co-author of this page.',
@@ -2669,9 +2669,13 @@ For these bonds are such that even in death, they shall never truly end.`,
   var dateEl = document.getElementById('today-date');
   if (!noteEl) return;
   var now = new Date();
+  var y = now.getFullYear();
+  var m = String(now.getMonth() + 1).padStart(2, '0');
+  var d = String(now.getDate()).padStart(2, '0');
+  var todayKey = y + '-' + m + '-' + d;
   var epochDays = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
   var idx = ((epochDays % NOTES.length) + NOTES.length) % NOTES.length;
-  noteEl.textContent = NOTES[idx];
+  noteEl.textContent = (todayKey === '2026-12-16' ? POEM_2026_12_16 : NOTES[idx]);
   if (dateEl) {
     var days = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
     var months = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
