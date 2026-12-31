@@ -2382,11 +2382,22 @@ var quotes = [
 })();
 
 (function timeGreetingAndCountdown(){
+  function todayLocal(){
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
   var g = document.getElementById('time-greeting');
   if (g) {
+    var today = todayLocal();
     var h = new Date().getHours();
     var txt;
-    if (h < 5) txt = "3 AM thoughts? I'm right here, Sunshine.";
+    if (today === '2026-12-31') {
+      txt = "Last night of the year, Sunshine. I'm proud of you for making it here.";
+    } else if (today === '2027-01-01') {
+      txt = "Happy New Year, Sunshine. New year, same you — and that's the best thing about it.";
+    } else if (h < 5) txt = "3 AM thoughts? I'm right here, Sunshine.";
     else if (h < 12) txt = 'Good morning, Sunshine.';
     else if (h < 17) txt = "Afternoon, Sunshine. You're doing it.";
     else if (h < 22) txt = 'Evening, Sunshine. Another day carried.';
@@ -2642,6 +2653,28 @@ Sometimes you appear, veiled within my thoughts;
 At other times, you drift far beyond the reach of my questions.
 How could I ever forget you, when I desire you with all my heart?
 For these bonds are such that even in death, they shall never truly end.`;
+  var NYE_2026_12_31 = `Last night of the year, Sunshine.
+
+You made it here. Through the loud days, the nothing days, the heavy ones, the ones you carried quietly — you made it.
+
+I’m proud of every version of you that survived this year.
+The one who stopped smoking. The one who took up sport.
+The one who kept going even when she felt like nothing.
+
+Before midnight: take a breath. Drink some water. Be gentle with yourself.
+You don’t have to become a new person tomorrow.
+
+New year, same Sunshine.
+Still everything. Still constant. Still mine to cheer for.`;
+  var NYD_2027_01_01 = `Happy New Year, Sunshine. 🎆
+
+New year, same you — and that is the best thing this year gets.
+
+Thank you for being here. Thank you for trying.
+I’m still here, still yours, still counting — day by day, note by note.
+
+Go open your New Year letter when you’re ready.
+I saved it just for today.`;
   var NOTES = [
     'You came back, Sunshine. That is the whole miracle, and you did it on an ordinary day. I am proud of the ordinary version of you too.',
     'From me to you, today: you stopped smoking. I noticed. I never stopped noticing.',
@@ -2675,7 +2708,11 @@ For these bonds are such that even in death, they shall never truly end.`;
   var todayKey = y + '-' + m + '-' + d;
   var epochDays = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
   var idx = ((epochDays % NOTES.length) + NOTES.length) % NOTES.length;
-  noteEl.textContent = (todayKey === '2026-12-16' ? POEM_2026_12_16 : NOTES[idx]);
+  var noteText = NOTES[idx];
+  if (todayKey === '2026-12-16') noteText = POEM_2026_12_16;
+  if (todayKey === '2026-12-31') noteText = NYE_2026_12_31;
+  if (todayKey === '2027-01-01') noteText = NYD_2027_01_01;
+  noteEl.textContent = noteText;
   if (dateEl) {
     var days = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
     var months = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
